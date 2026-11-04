@@ -95,8 +95,8 @@
 
 - **Section**: Intro
 - **Title**: It's more than a chatbot
-- **Narrative**: Now the same components, the way Atlas really runs. [click] A researcher types in Teams. [click] Before the question reaches the agent it passes an API gateway and a web application firewall. [click] The agent orchestration calls the LLM. [click] And its tools: a retrieval API and document authorisation. [click] Underneath sits the data, and on the side there's tracing. Every arrow on this picture is a place where we check who's calling, where load piles up, and where the bill grows. That's the rest of this session.
-- **Visual**: Rebuild of Atlas S30, building up left to right one group per click: Actor and client layer (Teams / Copilot 365) · ingress (API gateway, firewall) · agent orchestration with the LLM beside it · tools inside the orchestration (retrieval API, document authorisation) · data layer and observability. Same component names as slide 4. No key badges yet (they appear on slide 18). Before the first click only the title shows.
+- **Narrative**: Now the same components, the way Atlas really runs. [click] A researcher types in Teams. [click] Before the question reaches the agent it passes an API gateway and a web application firewall. [click] The agent orchestration calls the LLM. [click] And its tool: a retrieval API. Before it returns anything, it consults a separate document authorisation service. [click] Underneath sits the data, and on the side there's tracing. Every arrow on this picture is a place where we check who's calling, where load piles up, and where the bill grows. That's the rest of this session.
+- **Visual**: Rebuild of Atlas S30, building up left to right one group per click: Actor and client layer (Teams / Copilot 365) · ingress (API gateway, firewall) · agent orchestration with the LLM beside it · one tool inside the orchestration: the retrieval API · document authorisation as its own component ("Access control" group, below the model), with a two-way arrow to the retrieval API only (consult and decision; the agent never calls it directly) · data layer and observability. Same component names as slide 4. No key badges yet (they appear on slide 18). Before the first click only the title shows.
 - **Linked content**: Atlas S13, S30
 
 ## 10. Atlas is one case `[added]`
@@ -144,8 +144,8 @@
 
 - **Section**: Access and identity
 - **Title**: Does the agent act as you, or as itself?
-- **Narrative**: First foundation decision. [click] Either the agent has its own identity and its own permissions, like the cleaning crew with a master key. Fine for a nightly job that summarises all tickets. [click] Or it acts on behalf of the person asking, like an assistant carrying your badge: it can only open the doors you can open. Atlas works this way, otherwise every researcher would see everything Atlas can see. Identity providers now support this explicitly: Microsoft Entra Agent ID, for example, distinguishes acting on behalf of a user from acting autonomously.
-- **Visual**: Two columns, each appearing on its click. Left: a master key icon, header "As itself", line "The agent's own permissions", example "Nightly jobs". Right: a badge icon, header "On behalf of a user", line "Only what the user may do", example "Atlas".
+- **Narrative**: First foundation decision. [click] Either the agent has its own identity and its own permissions, like the cleaning crew with a master key. Fine for a nightly digest of all support tickets: no user is present, and the job must read every ticket. [click] Or it acts on behalf of the person asking, like an assistant carrying your badge: it can only open the doors you can open. Atlas works this way, otherwise every researcher would see everything Atlas can see. Identity providers now support this explicitly: Microsoft Entra Agent ID, for example, distinguishes acting on behalf of a user from acting autonomously.
+- **Visual**: Two columns, each appearing on its click. Left: a master key icon, header "As itself", line "The agent's own permissions", example "Call an API with the agent's access". Right: a badge icon, header "On behalf of a user", line "Only what the user may do", example "Search with a researcher's access". One icon and one example label per column.
 - **Linked content**: [Microsoft Entra Agent ID: agent OAuth protocols](https://learn.microsoft.com/en-us/entra/agent-id/agent-oauth-protocols)
 
 ## 16. Confused deputy `[added]`
@@ -169,7 +169,7 @@
 
 - **Section**: Access and identity
 - **Title**: Every hop checks who's calling
-- **Narrative**: Back to Atlas, and the picture from earlier. No step trusts the previous one blindly. [click] Teams signs the researcher in. [click] The gateway checks the token before anything reaches the agent. [click] The agent calls the retrieval API with its own key and the researcher's token. [click] And document authorisation checks once more, per document. Like a building with a badge reader on every door, not only at the front: if one door is left open, the next one still says no.
+- **Narrative**: Back to Atlas, and the picture from earlier. No step trusts the previous one blindly. [click] Teams signs the researcher in. [click] The gateway checks the token before anything reaches the agent. [click] The agent calls the retrieval API with its own key and the researcher's token. [click] And the retrieval API asks document authorisation, a separate service, to check once more, per document: it narrows the search before it runs and checks every result after. The agent never talks to it directly. Like a building with a badge reader on every door, not only at the front: if one door is left open, the next one still says no.
 - **Visual**: The slide 9 architecture in grey as context (the audience has seen it built). Key badges appear one per click at the four hops, in the order of the narrative. Legend "= identity check" appears with the first key.
 - **Linked content**: Atlas S30, S26
 
@@ -185,8 +185,8 @@
 
 - **Section**: Access and identity
 - **Title**: Yes or no is too blunt for documents
-- **Narrative**: For documents, allowed or denied isn't enough. In Atlas a researcher can have [click] full access, [click] metadata only, which means they see that a report exists, who wrote it and when, so they know who to ask, [click] or no access at all. [click] The rules combine who you are with what the document is, for example "payroll employees get full access to salary reports". And business owners write the rules, not engineers.
-- **Visual**: Three levels appearing one per click, as a short ladder: "Full access: the whole document" · "Metadata only: title, author, date" · "No access". Click 4: one example rule appears beside it: "Payroll employees → full access → salary reports".
+- **Narrative**: For documents, allowed or denied isn't enough. Take one salary report. In Atlas, the same document gives three answers, depending on who asks. [click] The payroll team gets full access: the whole document. [click] HR managers get metadata only: they see that the report exists, who wrote it and when, so they know who to ask. [click] Everyone else gets no access: for them, the report doesn't exist. The rules combine who you are with what the document is, and business owners write them, not engineers. These three levels are Atlas's choice, not a standard. Your domain may need other levels, so design them with the business.
+- **Visual**: Three columns, one per level, each appearing on its click. Each column: icon, level name, what you see, and an "Example rule" for the same document: "Full access · the whole document · Payroll team has FULL access to salary reports" · "Metadata only · title, author, date · HR managers have METADATA access to salary reports" · "No access · not in the results · Everyone else has NO ACCESS to salary reports". The access word in each rule is a colour-coded pill: FULL green, METADATA yellow, NO ACCESS coral. With the third column, a muted line under the columns: "Atlas's levels. Define yours for your domain."
 - **Linked content**: Atlas S45, S46
 
 ## 21. Pre- vs post-filtering

@@ -16,7 +16,7 @@ Back to Atlas, and the picture from earlier. No step trusts the previous one bli
 
 [click] The agent calls the retrieval API with its own key and the researcher's token.
 
-[click] And document authorisation checks once more, per document. Like a building with a badge reader on every door, not only at the front: if one door is left open, the next one still says no.
+[click] And the retrieval API asks document authorisation, a separate service, to check once more, per document: it narrows the search before it runs and checks every result after. The agent never talks to it directly. Like a building with a badge reader on every door, not only at the front: if one door is left open, the next one still says no.
 -->
 
 <svg class="dg" viewBox="0 0 860 340">
@@ -70,15 +70,19 @@ Back to Atlas, and the picture from earlier. No step trusts the previous one bli
     <path d="M692 120 H726" class="dg-line" marker-start="url(#arr-21)" marker-end="url(#arr-21)"/>
   </g>
   <g>
-    <text x="424" y="162" class="dg-cap">TOOLS</text>
+    <text x="424" y="162" class="dg-cap">TOOL</text>
     <g class="dg-node">
-      <rect x="424" y="170" width="126" height="36" rx="3"/>
-      <text x="487" y="193" text-anchor="middle" style="font-size:14px">Retrieval API</text>
-      <rect x="564" y="170" width="126" height="36" rx="3"/>
-      <text x="627" y="193" text-anchor="middle" style="font-size:14px">Document AuthZ</text>
+      <rect x="424" y="170" width="266" height="36" rx="3"/>
+      <text x="557" y="193" text-anchor="middle" style="font-size:14px">Retrieval API</text>
     </g>
-    <path d="M487 140 V168" class="dg-line" marker-end="url(#arr-21)"/>
-    <path d="M627 140 V168" class="dg-line" marker-end="url(#arr-21)"/>
+    <path d="M557 140 V168" class="dg-line" marker-end="url(#arr-21)"/>
+    <g class="dg-group"><rect x="718" y="176" width="142" height="62" rx="6"/></g>
+    <text x="728" y="194" class="dg-cap">ACCESS CONTROL</text>
+    <g class="dg-node">
+      <rect x="728" y="200" width="122" height="30" rx="3"/>
+      <text x="789" y="220" text-anchor="middle" style="font-size:13px">Document AuthZ</text>
+    </g>
+    <path d="M692 188 H709 V215 H726" fill="none" class="dg-line" marker-start="url(#arr-21)" marker-end="url(#arr-21)"/>
   </g>
   <g>
     <g class="dg-group"><rect x="150" y="246" width="122" height="94" rx="6"/></g>
@@ -101,7 +105,7 @@ Back to Atlas, and the picture from earlier. No step trusts the previous one bli
     <path d="M424 134 H405 V228 H342 V244" fill="none" class="dg-line" marker-end="url(#arr-21)"/>
     <path d="M342 228 H211 V244" fill="none" class="dg-line" marker-end="url(#arr-21)"/>
     <path d="M467 206 V270" class="dg-line" marker-end="url(#arr-21)"/>
-    <path d="M537 206 V270" class="dg-line" marker-end="url(#arr-21)"/>
+    <path d="M563 206 V270" class="dg-line" marker-end="url(#arr-21)"/>
   </g>
   </g>
   <!-- legend + keys: one per click, each on the box the speaker names -->
@@ -109,9 +113,9 @@ Back to Atlas, and the picture from earlier. No step trusts the previous one bli
     <g class="dg-key" transform="translate(30 222)"><circle r="10"/><path d="M-6 0 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0 M-0.8 0 H6 M4 0 V3"/></g>
     <text x="48" y="227" style="font-size:14px">= identity check</text></g>
   <g v-click class="dg-key" transform="translate(194 100)"><circle r="10"/><path d="M-6 0 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0 M-0.8 0 H6 M4 0 V3"/></g>
-  <g v-click><g class="dg-key" transform="translate(524 170)"><circle r="10"/><path d="M-6 0 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0 M-0.8 0 H6 M4 0 V3"/></g>
-    <g class="dg-key" transform="translate(550 170)"><circle r="10"/><circle cx="0" cy="-3" r="3" style="fill:#fff"/><path d="M-6 6 a6 5 0 0 1 12 0"/></g>
+  <g v-click><g class="dg-key" transform="translate(650 170)"><circle r="10"/><path d="M-6 0 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0 M-0.8 0 H6 M4 0 V3"/></g>
+    <g class="dg-key" transform="translate(676 170)"><circle r="10"/><circle cx="0" cy="-3" r="3" style="fill:#fff"/><path d="M-6 6 a6 5 0 0 1 12 0"/></g>
     <g class="dg-key" transform="translate(30 196)"><circle r="10"/><circle cx="0" cy="-3" r="3" style="fill:#fff"/><path d="M-6 6 a6 5 0 0 1 12 0"/></g>
     <text x="48" y="201" style="font-size:14px">= acts for the user</text></g>
-  <g v-click class="dg-key" transform="translate(627 206)"><circle r="10"/><path d="M-6 0 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0 M-0.8 0 H6 M4 0 V3"/></g>
+  <g v-click class="dg-key" transform="translate(850 200)"><circle r="10"/><path d="M-6 0 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0 M-0.8 0 H6 M4 0 V3"/></g>
 </svg>
