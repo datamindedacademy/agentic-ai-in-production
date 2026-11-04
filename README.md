@@ -30,6 +30,19 @@ Run anything through `uv run`.
 | ------ | ----- |
 | [`1-first-topic`](1-first-topic/) | What they practice here |
 
+## Working on the slides
+
+Slides use [Slidev](https://sli.dev) with the local Dataminded theme in `theme/`. The `.claude/skills/academy-slides/` skill holds the outline-to-slides workflow for Claude Code.
+
+```bash
+npm install
+npm run dev     # hot reload, press "p" for presenter mode
+npm run pdf     # export agentic-ai-in-production.pdf
+npm run pptx    # export to PowerPoint
+```
+
+The outline is the source of truth: change `outline.md` first, then ask Claude Code to update the slides from the outline. Never edit `slides.md` on its own.
+
 ## Reference
 
 - Links to the docs participants will need.
