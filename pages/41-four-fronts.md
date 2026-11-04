@@ -20,7 +20,7 @@ Think of a castle.
 
 <div class="relative mx-auto mt-2" style="width: 900px; height: 342px">
   <div style="position: absolute; left: 312px; top: 0; width: 276px; height: 342px; overflow: hidden; border-radius: 6px">
-    <img src="../source-material/slides/s-28.png" alt="" style="max-width: none; width: 950px; margin-left: -337px; margin-top: -133px">
+    <img src="/castle.png" alt="" style="max-width: none; width: 950px; margin-left: -337px; margin-top: -133px">
   </div>
   <div v-click class="flex items-center gap-2 text-lg font-bold" style="position: absolute; left: 0; top: 20px; width: 312px">
     <div :class="$clicks > 1 ? 'dg-dim' : ''" class="text-right flex-1">Hard to find from the <span class="dm-accent">public internet</span></div>
