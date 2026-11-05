@@ -16,7 +16,7 @@ Now the same components, the way Atlas really runs.
 
 [click] The agent orchestration calls the LLM.
 
-[click] And its tools: a retrieval API and document authorisation.
+[click] And its tool: a retrieval API. Before it returns anything, it consults a separate document authorisation service.
 
 [click] Underneath sits the data, and on the side there's tracing. Every arrow on this picture is a place where we check who's calling, where load piles up, and where the bill grows. That's the rest of this session.
 -->
@@ -71,15 +71,19 @@ Now the same components, the way Atlas really runs.
     <path d="M692 120 H726" class="dg-line" marker-start="url(#arr-09)" marker-end="url(#arr-09)"/>
   </g>
   <g v-click>
-    <text x="424" y="162" class="dg-cap">TOOLS</text>
+    <text x="424" y="162" class="dg-cap">TOOL</text>
     <g class="dg-node">
-      <rect x="424" y="170" width="126" height="36" rx="3"/>
-      <text x="487" y="193" text-anchor="middle" style="font-size:14px">Retrieval API</text>
-      <rect x="564" y="170" width="126" height="36" rx="3"/>
-      <text x="627" y="193" text-anchor="middle" style="font-size:14px">Document AuthZ</text>
+      <rect x="424" y="170" width="266" height="36" rx="3"/>
+      <text x="557" y="193" text-anchor="middle" style="font-size:14px">Retrieval API</text>
     </g>
-    <path d="M487 140 V168" class="dg-line" marker-end="url(#arr-09)"/>
-    <path d="M627 140 V168" class="dg-line" marker-end="url(#arr-09)"/>
+    <path d="M557 140 V168" class="dg-line" marker-end="url(#arr-09)"/>
+    <g class="dg-group"><rect x="718" y="176" width="142" height="62" rx="6"/></g>
+    <text x="728" y="194" class="dg-cap">ACCESS CONTROL</text>
+    <g class="dg-node">
+      <rect x="728" y="200" width="122" height="30" rx="3"/>
+      <text x="789" y="220" text-anchor="middle" style="font-size:13px">Document AuthZ</text>
+    </g>
+    <path d="M692 188 H709 V215 H726" fill="none" class="dg-line" marker-start="url(#arr-09)" marker-end="url(#arr-09)"/>
   </g>
   <g v-click>
     <g class="dg-group"><rect x="150" y="246" width="122" height="94" rx="6"/></g>
@@ -102,6 +106,6 @@ Now the same components, the way Atlas really runs.
     <path d="M424 134 H405 V228 H342 V244" fill="none" class="dg-line" marker-end="url(#arr-09)"/>
     <path d="M342 228 H211 V244" fill="none" class="dg-line" marker-end="url(#arr-09)"/>
     <path d="M467 206 V270" class="dg-line" marker-end="url(#arr-09)"/>
-    <path d="M537 206 V270" class="dg-line" marker-end="url(#arr-09)"/>
+    <path d="M563 206 V270" class="dg-line" marker-end="url(#arr-09)"/>
   </g>
 </svg>
