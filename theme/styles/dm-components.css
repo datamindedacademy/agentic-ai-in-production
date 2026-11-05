@@ -63,3 +63,9 @@
   font-family: ui-monospace, Menlo, monospace; font-size: 0.55rem; letter-spacing: 0.14em;
   color: var(--dm-purple); background: var(--dm-authentic); border-radius: 999px; padding: 0.2rem 0.6rem;
 }
+
+/* Borrowed-agent pill, same family as the Atlas pill but grey. Set with `agent: refund` or `agent: analyst`. */
+.dm-agent-tag {
+  font-family: ui-monospace, Menlo, monospace; font-size: 0.55rem; letter-spacing: 0.14em;
+  color: var(--dm-muted); background: var(--dm-gray); border-radius: 999px; padding: 0.2rem 0.6rem;
+}
