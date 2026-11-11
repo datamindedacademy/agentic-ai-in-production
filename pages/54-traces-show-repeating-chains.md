@@ -1,49 +1,72 @@
 ---
 layout: default
 outline: 54
-tag: From skills to sandboxes
-clicks: 2
-atlas: true
+tag: 'What does it cost?'
+practice: true
+clicks: 5
 ---
 
-# The traces showed the <span class="dm-accent">same dance</span> every time
+# From skill chain to one tool
 
 <!--
-Skills are flexible, and flexibility costs. When we read the traces for one kind of question, we saw the agent doing the same dance over and over:
+So far we lowered the price. The bigger lever is fewer turns. Skills are flexible, and flexibility costs turns. When we read the traces for one kind of question, we saw the agent doing the same steps again and again:
 
-[click] load a skill, read its notes, search metadata, search slides, look up people, load the next skill…
+[click] load a skill, read its notes, search metadata, search slides, look up people, load the next skill. Look at the right column: tokens climb from about 2 thousand to 38 thousand. That's the growing bar chart from earlier, now from a real trace.
 
-[click] Same steps, same order. When the agent always walks the same path, that path should be code.
+[click] Same steps, same order, for every question of this kind. About 9 cents and over a minute, for one question. Nine cents sounds like nothing. Multiply it by every question like it, from about 6,000 users, every day.
+
+[click] So we wrote one tool that walks that whole path itself. A skill is instructions: the model reads them and decides every step, one turn per step. A tool is code: it runs the whole path in one call.
+
+[click] From about 38,000 tokens per question to about 1,000.
+
+[click] From over a minute to about 20 seconds. Same answers, a fraction of the cost and the wait, and it behaves the same way every time. Skills to discover the path, tools once it is stable.
 -->
 
-<svg class="dg" viewBox="0 0 860 345">
-  <g :style="{ opacity: $clicks >= 1 ? 1 : 0, transition: 'opacity 0.3s' }">
-    <text x="0" y="14" class="dg-cap">THIS TRACE · $0.09</text>
-    <text x="430" y="14" text-anchor="end" class="dg-cap">TOKENS SO FAR</text>
-  </g>
-  <g v-for="(r, i) in [
-      ['llm', 'model call', '2,242'],
-      ['tool', 'load skill ×4'],
-      ['llm', 'model call', '8,172'],
-      ['tool', 'read skill notes ×2'],
-      ['llm', 'model call', '12,898'],
-      ['tool', 'search documents'], ['tool', 'search slides ×2'],
-      ['llm', 'model call', '26,125'],
-      ['tool', 'look up people'],
-      ['llm', 'model call', '30,488'],
-      ['tool', 'search documents'], ['tool', 'look up people'],
-      ['llm', 'model call', '36,827'],
-      ['tool', 'render diagram'],
-      ['llm', 'model call', '37,957'],
-    ]" :key="i" :style="{ opacity: $clicks >= 1 ? 1 : 0, transition: 'opacity 0.3s', transitionDelay: ($clicks >= 1 ? i * 70 : 0) + 'ms' }">
-    <rect v-if="r[0] === 'tool'" x="0" :y="24 + i * 21" width="440" height="21" style="fill: var(--dm-authentic)"/>
-    <rect v-if="r[0] === 'tool'" x="0" :y="24 + i * 21" width="4" height="21" style="fill: var(--dm-purple)"/>
-    <text :x="r[0] === 'tool' ? 30 : 12" :y="39 + i * 21" style="font-size:15px" :style="{ fill: r[0] === 'llm' ? 'var(--dm-muted)' : 'var(--dm-navy)', fontWeight: r[0] === 'tool' ? 600 : 400 }">{{ r[1] }}</text>
-    <text v-if="r[2]" x="430" :y="39 + i * 21" text-anchor="end" style="font-size:15px;fill:var(--dm-muted)">{{ r[2] }}</text>
-  </g>
-  <g :style="{ opacity: $clicks >= 2 ? 1 : 0, transition: 'opacity 0.3s' }">
-    <path d="M452 48 H462 V339 H452" class="dg-line" style="stroke:var(--dm-purple);stroke-width:2"/>
-    <text x="482" y="190" style="font-size:22px;font-weight:700">Same steps,</text>
-    <text x="482" y="217" style="font-size:22px;font-weight:700">same order</text>
-  </g>
-</svg>
+<DmBill :lit="$clicks ? ['turns', 'tokens'] : ['turns']" />
+
+<div class="flex gap-4 mt-3 items-start">
+  <svg class="dg" viewBox="0 0 500 296" style="width: 55%; flex: none">
+    <g :class="$clicks >= 3 ? 'dg-dim' : ''" style="transition: opacity 0.3s">
+      <g v-click="2" class="dg-ghost">
+        <rect x="18" y="30" width="300" height="262" rx="4" style="stroke:#543edc"/>
+        <rect x="12" y="24" width="300" height="262" rx="4" style="stroke:#543edc"/>
+      </g>
+      <rect x="6" y="18" width="300" height="262" rx="4" fill="#fff" stroke="#cdd0d8"/>
+      <text x="12" y="11" class="dg-cap" style="fill:#4a4a6a">ONE TRACE</text>
+      <g v-click="1">
+        <text x="296" y="11" text-anchor="end" class="dg-cap" style="fill:#4a4a6a">TOKENS</text>
+        <g v-for="(r, i) in [['m','Model call','~2k'],['t','Load a skill ×4',''],['m','Model call','~8k'],['t','Read skill notes ×2',''],['m','Model call','~13k'],['t','Search metadata',''],['t','Search slides ×2',''],['m','Model call','~26k'],['t','Look up people',''],['m','Model call','~30k'],['t','Search metadata',''],['t','Look up people',''],['m','Model call','~37k'],['t','Render a diagram',''],['m','Model call','~38k']]" :key="i" :class="$clicks >= 2 && (i === 0 || i === 14) ? 'dg-dim' : ''">
+          <rect x="12" :y="24 + i * 17" width="228" height="14" :fill="r[0] === 'm' ? '#f2f2f4' : '#fff'" :stroke="r[0] === 'm' ? 'none' : ($clicks >= 2 ? '#543edc' : '#cdd0d8')" stroke-width="1.2"/>
+          <text x="20" :y="35 + i * 17" style="font-size:11.5px">{{ r[1] }}</text>
+          <text x="296" :y="35 + i * 17" text-anchor="end" style="font-size:11.5px;font-weight:700">{{ r[2] }}</text>
+        </g>
+      </g>
+      <g v-click="2">
+        <path d="M326 41 H334 V 262 H326" class="dg-line" style="stroke:#543edc;stroke-width:3" fill="none"/>
+        <text x="346" y="124" class="dg-cap" style="font-size:14px">SAME STEPS,</text>
+        <text x="346" y="144" class="dg-cap" style="font-size:14px">SAME ORDER</text>
+        <text x="346" y="172" class="dg-note">every question</text>
+        <text x="346" y="186" class="dg-note">of this kind</text>
+        <text x="346" y="212" style="font-size:12px;font-weight:700">≈$0.09 · over a minute</text>
+      </g>
+    </g>
+  </svg>
+  <div class="flex-1">
+    <svg v-click="3" class="dg" viewBox="0 0 380 108">
+      <defs><marker id="arr-56" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#080635"/></marker></defs>
+      <path d="M0 54 H38" class="dg-line" marker-end="url(#arr-56)"/>
+      <rect x="48" y="6" width="330" height="22" fill="#f2f2f4"/><text x="56" y="21" style="font-size:12px">Model call</text>
+      <g class="dg-solid"><rect x="48" y="34" width="330" height="40" rx="3"/><text x="62" y="59" style="font-size:14px;font-weight:700">One tool: walks the whole path</text></g>
+      <rect x="48" y="80" width="330" height="22" fill="#f2f2f4"/><text x="56" y="95" style="font-size:12px">Model call</text>
+    </svg>
+    <div class="small flex flex-col gap-4 mt-5" style="padding-left: 3.2rem">
+      <div v-click="4"><Stat value="≈38k → ≈1k" label="tokens per question" /></div>
+      <div v-click="5"><Stat value="≈1m10s → ≈20s" label="time to answer" /></div>
+    </div>
+  </div>
+</div>
+
+<style>
+.small :deep(.dm-stat-value) { font-size: 2.1rem; margin-bottom: 0.3rem; }
+.small :deep(.dm-stat-label) { margin-top: 0.3rem; }
+</style>

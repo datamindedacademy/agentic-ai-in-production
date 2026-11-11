@@ -38,7 +38,7 @@
 .dm-quote-body,
 .dm-thanks-body { position: relative; z-index: 1; }
 
-/* Diagrams: inline SVG in the clean Atlas style (S21-S26). See patterns.md for usage. */
+/* Diagrams: inline SVG in the clean style of the source deck (S21-S26). See patterns.md for usage. */
 .dg { width: 100%; height: auto; overflow: visible; font-family: 'DM Sans', Arial, sans-serif; }
 .dg text { font-size: 13px; fill: var(--dm-navy); }
 .dg .dg-cap { font-family: ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: 0.14em; fill: var(--dm-purple); }
@@ -58,13 +58,13 @@
 .dg .dg-key path { stroke: #fff; stroke-width: 1.6; fill: none; stroke-linecap: round; }
 .dg-dim { opacity: 0.5; transition: opacity 0.3s; }
 
-/* "In practice: Atlas" pill, next to the section tag. Set with `atlas: true` in the slide frontmatter. */
-.dm-atlas-tag {
+/* "In practice" pill, next to the section tag. Set with `practice: true` in the slide frontmatter. */
+.dm-practice-tag {
   font-family: ui-monospace, Menlo, monospace; font-size: 0.55rem; letter-spacing: 0.14em;
   color: var(--dm-purple); background: var(--dm-authentic); border-radius: 999px; padding: 0.2rem 0.6rem;
 }
 
-/* Borrowed-agent pill, same family as the Atlas pill but grey. Set with `agent: refund` or `agent: analyst`. */
+/* What-if pill, same family as the practice pill but grey: a stage the knowledge agent doesn't have yet. Set with `whatif: acts` or `whatif: code`. */
 .dm-agent-tag {
   font-family: ui-monospace, Menlo, monospace; font-size: 0.55rem; letter-spacing: 0.14em;
   color: var(--dm-muted); background: var(--dm-gray); border-radius: 999px; padding: 0.2rem 0.6rem;

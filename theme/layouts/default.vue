@@ -1,13 +1,13 @@
 <script setup lang="ts">
-// Content slide as in the Dataminded template: optional section tag and Atlas pill (atlas: true) top-right, optional source line, page number and brandmark bottom-right.
-defineProps<{ tag?: string, source?: string, atlas?: boolean, agent?: 'refund' | 'analyst' }>()
+// Content slide as in the Dataminded template: optional section tag and pill top-right (practice: true, or whatif: acts | code), optional source line, page number and brandmark bottom-right.
+defineProps<{ tag?: string, source?: string, practice?: boolean, whatif?: 'acts' | 'code' }>()
 </script>
 
 <template>
   <div class="slidev-layout dm-default">
     <header class="dm-default-header">
-      <div v-if="atlas" class="dm-atlas-tag">IN PRACTICE · ATLAS</div>
-      <div v-else-if="agent" class="dm-agent-tag">EXAMPLE · {{ agent === 'refund' ? 'REFUND' : 'ANALYST' }} AGENT</div>
+      <div v-if="practice" class="dm-practice-tag">IN PRACTICE</div>
+      <div v-else-if="whatif" class="dm-agent-tag">WHAT IF · {{ whatif === 'acts' ? 'IT ACTS' : 'IT RUNS CODE' }}</div>
       <div v-if="tag" class="dm-default-tag">{{ tag }}</div>
     </header>
     <main class="dm-default-body"><slot /></main>

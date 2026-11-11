@@ -11,107 +11,107 @@ outline: 2
 ---
 
 ---
-src: ./pages/03-you-could-build-everything.md
+src: ./pages/03-what-production-adds.md
 outline: 3
 ---
 
 ---
-src: ./pages/04-enterprise-components.md
+src: ./pages/04-the-three-questions.md
 outline: 4
 ---
 
 ---
-src: ./pages/05-demo-vs-production.md
+src: ./pages/05-you-could-build-everything.md
 outline: 5
 ---
 
 ---
-src: ./pages/06-meet-atlas.md
+src: ./pages/06-build-or-buy.md
 outline: 6
 ---
 
 ---
-src: ./pages/07-the-scale.md
+src: ./pages/07-box-by-box.md
 outline: 7
 ---
 
 ---
-src: ./pages/08-build-vs-buy.md
+src: ./pages/08-the-knowledge-agent.md
 outline: 8
 ---
 
 ---
-src: ./pages/09-production-architecture.md
+src: ./pages/09-what-we-built-what-we-bought.md
 outline: 9
 ---
 
 ---
-src: ./pages/10-atlas-is-one-case.md
+src: ./pages/10-production-architecture.md
 outline: 10
 ---
 
 ---
-src: ./pages/11-the-refund-agent.md
+src: ./pages/11-is-it-safe-goal.md
 outline: 11
 ---
 
 ---
-src: ./pages/12-the-analyst-agent.md
+src: ./pages/12-one-agent-three-stages.md
 outline: 12
 ---
 
 ---
-src: ./pages/13-the-questions.md
+src: ./pages/13-real-incidents.md
 outline: 13
 ---
 
 ---
-src: ./pages/14-section-divider-access.md
+src: ./pages/14-what-can-go-wrong-per-stage.md
 outline: 14
 ---
 
 ---
-src: ./pages/15-the-principle.md
+src: ./pages/15-owasp-as-a-checklist.md
 outline: 15
 ---
 
 ---
-src: ./pages/16-what-a-token-is.md
+src: ./pages/16-insiders-and-outsiders.md
 outline: 16
 ---
 
 ---
-src: ./pages/17-two-identity-modes.md
+src: ./pages/17-the-access-principle.md
 outline: 17
 ---
 
 ---
-src: ./pages/18-verified-identity-at-every-hop.md
+src: ./pages/18-two-identity-modes.md
 outline: 18
 ---
 
 ---
-src: ./pages/19-document-access-levels.md
+src: ./pages/19-what-a-token-is.md
 outline: 19
 ---
 
 ---
-src: ./pages/20-pre-vs-post-filtering.md
+src: ./pages/20-one-document-through-the-chain.md
 outline: 20
 ---
 
 ---
-src: ./pages/21-policy-engine.md
+src: ./pages/21-document-access-levels.md
 outline: 21
 ---
 
 ---
-src: ./pages/22-meet-the-refund-agent.md
+src: ./pages/22-policy-engine.md
 outline: 22
 ---
 
 ---
-src: ./pages/23-confused-deputy.md
+src: ./pages/23-the-master-key-problem.md
 outline: 23
 ---
 
@@ -131,137 +131,137 @@ outline: 26
 ---
 
 ---
-src: ./pages/27-break.md
+src: ./pages/27-remember-access.md
 outline: 27
 ---
 
 ---
-src: ./pages/28-section-divider-scale-and-cost.md
+src: ./pages/28-attackers-and-power-goal.md
 outline: 28
 ---
 
 ---
-src: ./pages/29-fan-out.md
+src: ./pages/29-layers-none-perfect.md
 outline: 29
 ---
 
 ---
-src: ./pages/30-token-fan-out.md
+src: ./pages/30-indirect-prompt-injection.md
 outline: 30
 ---
 
 ---
-src: ./pages/31-load-test-first.md
+src: ./pages/31-design-patterns.md
 outline: 31
 ---
 
 ---
-src: ./pages/32-what-to-measure.md
+src: ./pages/32-tool-supply-chain.md
 outline: 32
 ---
 
 ---
-src: ./pages/33-database-bottleneck.md
+src: ./pages/33-more-freedom-stronger-box.md
 outline: 33
 ---
 
 ---
-src: ./pages/34-protocol-overhead.md
+src: ./pages/34-sql-three-locks.md
 outline: 34
 ---
 
 ---
-src: ./pages/35-denial-of-wallet.md
+src: ./pages/35-environment-is-the-boundary.md
 outline: 35
 ---
 
 ---
-src: ./pages/36-what-a-cache-is.md
+src: ./pages/36-approval-fatigue.md
 outline: 36
 ---
 
 ---
-src: ./pages/37-prompt-caching.md
+src: ./pages/37-calibrating-the-defence.md
 outline: 37
 ---
 
 ---
-src: ./pages/38-caching-rules.md
+src: ./pages/38-remember-attackers-and-power.md
 outline: 38
 ---
 
 ---
-src: ./pages/39-smaller-model-with-proof.md
+src: ./pages/39-break.md
 outline: 39
 ---
 
 ---
-src: ./pages/40-routing-at-the-gateway.md
+src: ./pages/40-will-it-scale-goal.md
 outline: 40
 ---
 
 ---
-src: ./pages/41-computational-vs-inferential.md
+src: ./pages/41-how-many-users.md
 outline: 41
 ---
 
 ---
-src: ./pages/42-section-divider-security.md
+src: ./pages/42-one-question-many-calls.md
 outline: 42
 ---
 
 ---
-src: ./pages/43-four-fronts.md
+src: ./pages/43-load-testing.md
 outline: 43
 ---
 
 ---
-src: ./pages/44-classic-fronts-in-practice.md
+src: ./pages/44-what-to-measure.md
 outline: 44
 ---
 
 ---
-src: ./pages/45-indirect-prompt-injection.md
+src: ./pages/45-protocol-overhead.md
 outline: 45
 ---
 
 ---
-src: ./pages/46-guardrails-are-one-layer.md
+src: ./pages/46-skills-on-demand.md
 outline: 46
 ---
 
 ---
-src: ./pages/47-design-patterns.md
+src: ./pages/47-remember-scale.md
 outline: 47
 ---
 
 ---
-src: ./pages/48-tool-supply-chain.md
+src: ./pages/48-what-does-it-cost-goal.md
 outline: 48
 ---
 
 ---
-src: ./pages/49-owasp-as-a-checklist.md
+src: ./pages/49-what-drives-the-bill.md
 outline: 49
 ---
 
 ---
-src: ./pages/50-section-divider-skills-to-sandboxes.md
+src: ./pages/50-denial-of-wallet.md
 outline: 50
 ---
 
 ---
-src: ./pages/51-harness-and-sandbox.md
+src: ./pages/51-caching-as-a-lever.md
 outline: 51
 ---
 
 ---
-src: ./pages/52-the-spectrum.md
+src: ./pages/52-smaller-model-with-proof.md
 outline: 52
 ---
 
 ---
-src: ./pages/53-skills-on-demand.md
+src: ./pages/53-routing-at-the-gateway.md
 outline: 53
 ---
 
@@ -271,56 +271,56 @@ outline: 54
 ---
 
 ---
-src: ./pages/55-skill-chain-to-tool.md
+src: ./pages/55-computational-vs-inferential.md
 outline: 55
 ---
 
 ---
-src: ./pages/56-contained-language.md
+src: ./pages/56-the-trade-offs.md
 outline: 56
 ---
 
 ---
-src: ./pages/57-meet-the-analyst-agent.md
+src: ./pages/57-remember-cost.md
 outline: 57
 ---
 
 ---
-src: ./pages/58-environment-is-the-boundary.md
+src: ./pages/58-three-questions-answered.md
 outline: 58
 ---
 
 ---
-src: ./pages/59-isolation-levels.md
+src: ./pages/59-takeaways.md
 outline: 59
 ---
 
 ---
-src: ./pages/60-approval-fatigue.md
+src: ./pages/60-bridge-to-the-lab.md
 outline: 60
 ---
 
 ---
-src: ./pages/61-position-per-capability.md
+src: ./pages/61-end.md
 outline: 61
 ---
 
 ---
-src: ./pages/62-section-divider-wrap-up.md
+src: ./pages/62-backup-pre-vs-post-filtering.md
 outline: 62
 ---
 
 ---
-src: ./pages/63-takeaways.md
+src: ./pages/63-backup-isolation-levels.md
 outline: 63
 ---
 
 ---
-src: ./pages/64-bridge-to-the-lab.md
+src: ./pages/64-backup-database-bottleneck.md
 outline: 64
 ---
 
 ---
-src: ./pages/65-end.md
+src: ./pages/65-backup-caching-rules.md
 outline: 65
 ---
