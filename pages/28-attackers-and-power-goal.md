@@ -8,7 +8,7 @@ clicks: 4
 # Attackers and agent power
 
 <!--
-Now the outsiders, and the power they could borrow. Two incidents from earlier. The coding agent that deleted a production database: no attacker at all, it had the power and used it. The public issue that made an agent leak private repositories: the attacker had no access, the agent did.
+Now the outsiders, and the power they could borrow. Two incidents from earlier. The coding agent that, according to its owner, deleted a production database: no attacker at all, it had the power and used it. The public issue that made an agent leak private repositories: the attacker had no access, the agent did.
 
 [click] Two things decide the damage: can an outsider reach the agent, and how much can it do? Out of reach and little power: nothing to worry about. Reachable but powerless: an annoyance. Powerful but out of reach: an accident waiting to happen, like the deleted database.
 

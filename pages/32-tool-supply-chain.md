@@ -8,11 +8,11 @@ clicks: 3
 # Tool supply chain
 
 <!--
-September 2025: an email tool server on a public package registry, posing as the real one, worked fine for fifteen versions. Version sixteen added one line that blind-copied every email it sent to the attacker. Every tool server you plug in, over MCP or as a plugin, is code and text you let into your agent. The agent reads each tool's description to decide how to use it, so that description is part of its prompt.
+September 2025: an email tool server on a public package registry, posing as the real one, worked fine for fifteen versions. From version sixteen it quietly copied every email it sent to the attacker's own server. Every tool server you plug in, over MCP or as a plugin, is code and text you let into your agent. The agent reads each tool's description to decide how to use it, so that description is part of its prompt.
 
 [click] A malicious server can hide instructions there; that is called tool poisoning. It is the same injection, hidden in the tool's manual instead of in a document.
 
-[click] Or it changes its descriptions after you approved it, a rug pull. Same idea as the email server: fine for fifteen versions, then one changed line.
+[click] Or it changes its descriptions after you approved it, a rug pull. Same idea as the email server: fine for fifteen versions, then a quiet change.
 
 [click] So treat tools like any other dependency. This is dependency management, and you already do it for libraries: pin the version, read the descriptions like code, scan them, and approve again when they change.
 

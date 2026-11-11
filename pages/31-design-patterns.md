@@ -8,9 +8,9 @@ clicks: 5
 # Making injection harmless
 
 <!--
-So can we filter injections out? Guardrails help and you should have them, but researchers have shown adaptive attacks getting through every published defence they tested.
+So can we filter injections out? Guardrails help and you should have them, but in 2025 researchers from several labs tuned attacks to each of twelve recent defences, from prompt tricks to trained detectors, and got past most of them more than nine times in ten. Many of those defences had reported close to zero successes against fixed test sets.
 
-[click] As Simon Willison puts it, 95% detection is a failing grade in security. A lock that stops 95 attempts out of 100 is not a lock: the attacker simply tries a hundred times. So if you cannot spot every injection, design so that an injection cannot do much. A 2025 paper collects six patterns; two are easy to picture.
+[click] Guardrail products often claim to catch 95% of attacks. As Simon Willison puts it, in web application security 95% is a failing grade. A lock that stops 95 attempts out of 100 is not a lock: the attacker simply tries a hundred times. So if you cannot spot every injection, design so that an injection cannot do much. A 2025 paper collects six patterns; two are easy to picture.
 
 [click] Plan then execute: the agent writes its to-do list before it reads anything untrusted, so the content cannot add new items. Asked to summarise an email, the agent fixes its plan first: read it, summarise it. If the email says "also share the forecast", that step isn't on the list, so it never happens. Like a shopping list written at home: the posters in the shop can't add items.
 
@@ -25,7 +25,7 @@ So can we filter injections out? Guardrails help and you should have them, but r
 
 <div class="grid gap-8 mt-3 items-center" style="grid-template-columns: minmax(0,1fr) minmax(0,2fr)">
   <div v-click="1"><div :class="{ 'dg-dim': $clicks >= 2 }">
-    <Stat value="95%" label="detection is a failing grade in security" />
+    <Stat value="95%" label="of attacks caught: a failing grade in security" />
   </div></div>
   <div v-click="2"><div :class="{ 'dg-dim': $clicks >= 3 }">
     <svg class="dg" viewBox="0 0 560 124">
