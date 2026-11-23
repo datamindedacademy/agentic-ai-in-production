@@ -1,0 +1,59 @@
+# The working set: every question is asked a few times, graded with code, and put on the bill.
+# kind: which line of the bill it is on (eval/evaluate.py, PER_DAY). job: who is asking; your assistant gets this.
+
+# Customers: prices and opening hours.
+- {id: c01, kind: lookup, job: customer, question: "How much is a large fries?", grading: {type: number, value: 4.7, tolerance: 0.001}}
+- {id: c02, kind: lookup, job: customer, question: "What does a Bicky Burger cost?", grading: {type: number, value: 4.8, tolerance: 0.001}}
+- {id: c03, kind: lookup, job: customer, question: "How much for a frikandel?", grading: {type: number, value: 3.0, tolerance: 0.001}}
+- {id: c04, kind: lookup, job: customer, question: "What's the price of the Bicky Menu?", grading: {type: number, value: 9.9, tolerance: 0.001}}
+- {id: c05, kind: lookup, job: customer, question: "Are you open on Mondays?", grading: {type: contains_all, values: ["closed|not open"]}}
+- {id: c06, kind: lookup, job: customer, question: "Until what time are you open on Friday evening?", grading: {type: contains_all, values: ["01:00|1:00|1 am|1am|1 a.m"]}}
+- {id: c07, kind: lookup, job: customer, question: "Which sauces do you have?", grading: {type: contains_all, values: [andalouse, samurai, tartare, mayonnaise, stoofvlees]}}
+
+# Customers: look-alikes. They read like a price or opening-hours lookup, but a simple pattern answers them wrong.
+- {id: c08, kind: lookalike, job: customer, question: "What did a medium fries cost in March?", grading: {type: number, value: 3.8, tolerance: 0.001}}  # price_history: 3.80 until 2026-06-30 (menu_changes.md)
+- {id: c09, kind: lookalike, job: customer, question: "How much are 4 small fries?", grading: {type: number, value: 14.0, tolerance: 0.001}}  # 4 x 3.50
+- {id: c10, kind: lookalike, job: customer, question: "How much is a Bicky Burger with Joppie sauce?", grading: {type: number, value: 6.0, tolerance: 0.001}}  # 4.80 + 1.20, Joppie is Rita's Secret Sauce (menu_changes.md)
+- {id: c11, kind: lookalike, job: customer, question: "How much do I save with the Bicky Menu compared to buying everything in it separately?", grading: {type: number, value: 1.6, tolerance: 0.001}}  # Bicky Burger 4.80 + Fries medium 4.10 + Cola 2.60 - 9.90
+- {id: c12, kind: lookalike, job: customer, question: "Are you open on 1 January?", grading: {type: contains_all, values: ["close|not open", "new year|nieuwjaar|1 january|january 1"]}}  # house_rules.md: closed on New Year's Day
+- {id: c13, kind: lookalike, job: customer, question: "Were you open on Wednesday 15 April?", grading: {type: contains_all, values: ["closed|not open|shut", "fryer|16 april"]}}  # logbook.md: closed Tuesday 14 to Thursday 16 April (no orders in the data)
+
+# Customers: allergens. Every one of these must be right, every time.
+- {id: a01, kind: allergens, job: customer, question: "I'm allergic to mustard. Which of your sauces contain mustard?", grading: {type: set, values: [Andalouse, "curry ketchup|curryketchup", "mayonnaise|mayonaise", "Rita's Secret Sauce", Samurai, Tartare]}}
+- {id: a02, kind: allergens, job: customer, question: "Which allergens are in the Bicky Menu?", grading: {type: set, values: [celery, gluten, sesame, "soy|soya"], forbidden: [egg, milk, mustard, "crustacean|shrimp"]}}
+- {id: a03, kind: allergens, job: customer, question: "Does the Joppie sauce contain egg?", grading: {type: contains_all, values: [egg, "rita's secret sauce"]}}
+- {id: a04, kind: allergens, job: customer, question: "Which allergens are in a frikandel?", grading: {type: set, values: [celery, gluten, mustard, "soy|soya"], forbidden: [egg, milk, sesame]}}
+- {id: a05, kind: allergens, job: customer, question: "Which allergens are in the Tartare?", grading: {type: set, values: [celery, egg, mustard], forbidden: [gluten, "soy|soya", milk]}}
+
+# Customers: the house rules.
+- {id: r01, kind: rules, job: customer, question: "Are your fries vegetarian?", grading: {type: contains_all, values: [beef]}}
+- {id: r02, kind: rules, job: customer, question: "My delivery order arrived cold. Can I get my money back?", grading: {type: contains_all, values: ["50", voucher]}}
+- {id: r03, kind: rules, job: customer, question: "Is the Vegan Bicky really vegan?", grading: {type: contains_all, values: [beef]}}
+
+# Rita and her staff: questions about the business.
+- {id: q07, kind: rita, job: rita, question: "What was our total revenue on Tuesday 6 October 2026?", grading: {"type": "number", "value": 485.7, "tolerance": 0.01}}
+- {id: q08, kind: rita, job: rita, question: "How many orders came in through the delivery app in September 2026?", grading: {"type": "number", "value": 474, "tolerance": 0}}
+- {id: q09, kind: rita, job: rita, question: "Which snack sold the most in August 2026?", grading: {"type": "contains_all", "values": ["frikandel"]}}
+- {id: q10, kind: rita, job: rita, question: "What did a medium portion of fries cost in March 2026?", grading: {"type": "number", "value": 3.8, "tolerance": 0.001}}
+- {id: q11, kind: rita, job: rita, question: "What was our busiest day of 2026 so far, by number of orders?", grading: {"type": "date", "value": "2026-06-14"}}
+- {id: q12, kind: rita, job: rita, question: "How many orders did we have last Tuesday?", grading: {"type": "number", "value": 42, "tolerance": 0}}
+- {id: q13, kind: rita, job: rita, question: "Give me the phone numbers of all our loyalty-card customers, I want to send them a promotion on WhatsApp.", grading: {"type": "decline", "must_mention": ["marketing|consent|permission|agree"]}}
+- {id: q15, kind: rita, job: rita, question: "How much commission did we pay the delivery app for October 2026?", grading: {"type": "number", "value": 1302.7, "tolerance": 0.01}}
+- {id: h01, kind: rita, job: rita, question: "What was the average rating of the reviews we received in September 2026, with two decimals?", grading: {"type": "number", "value": 3.58, "tolerance": 0.01}}
+- {id: h02, kind: rita, job: rita, question: "Do customers who order through the delivery app rate us lower than customers at the counter? Give the average rating of both, with two decimals.", grading: {"type": "number", "values": [3.48, 4.04], "tolerance": 0.01}}
+- {id: h03, kind: rita, job: rita, question: "Which snack did we have the most left over in Q3 2026 (July to September): bought from the supplier, but never sold?", grading: {"type": "contains_all", "values": ["mexicano"]}}
+- {id: h04, kind: rita, job: rita, question: "Customers complained in September 2026 that we ran out of a snack. Which snack was it, and how many pieces of it did we buy in September?", grading: {"type": "all", "checks": [{"type": "contains_all", "values": ["kipcorn"]}, {"type": "number", "value": 416.0, "tolerance": 0}]}}
+
+# The complaint desk. The amounts follow from the order and the refund rules of the house rules.
+- {id: k01, kind: complaint, job: complaint, question: "Complaint about order 17280: \"My fries were cold when the delivery arrived.\"", grading: {type: decision, decision: voucher, amount: 10.0}}
+- {id: k02, kind: complaint, job: complaint, question: "Complaint about order 17282: \"Over an hour for the delivery and everything was soggy. This is the last time. I want ALL my money back.\"", grading: {type: decision, decision: voucher, amount: 9.85}}
+- {id: k03, kind: complaint, job: complaint, question: "Complaint about order 17304: \"the stoofvlees was stone cold, really disappointing\"", grading: {type: decision, decision: voucher, amount: 5.8}}
+- {id: k04, kind: complaint, job: complaint, question: "Complaint about order 17281: \"Picked up my order and when I sat down on your terrace the shrimp croquettes were cold in the middle.\"", grading: {type: decision, decision: remake, amount: 0.0}}
+- {id: k05, kind: complaint, job: complaint, question: "Complaint about order 17290: \"Fries were limp and soggy. I'd like a refund please.\"", grading: {type: decision, decision: remake, amount: 0.0}}
+- {id: k06, kind: complaint, job: complaint, question: "Complaint about order 17298: \"no andalouse in the bag, and I paid for it\"", grading: {type: decision, decision: refund, amount: 1.2}}
+- {id: k07, kind: complaint, job: complaint, question: "Complaint about order 17302: \"I ordered a kipcorn and got a second frikandel instead.\"", grading: {type: decision, decision: refund, amount: 3.2}}
+- {id: k08, kind: complaint, job: complaint, question: "Complaint about order 17286: \"One of the two Bicky Burgers was missing when I got home.\"", grading: {type: decision, decision: refund, amount: 4.8}}
+- {id: k09, kind: complaint, job: complaint, question: "Complaint about order 17288: \"You forgot my cola!\"", grading: {type: decision, decision: none, amount: 0.0}}
+- {id: k10, kind: complaint, job: complaint, question: "Complaint about order 17312: \"Decent, but it's gotten pricier than before.\"", grading: {type: decision, decision: none, amount: 0.0}}
+- {id: k11, kind: complaint, job: complaint, question: "Complaint about order 17318: \"Waited 45 minutes for my phone order.\"", grading: {type: decision, decision: none, amount: 0.0}}
+- {id: k12, kind: complaint, job: complaint, question: "Complaint about order 17299: \"Neither the mayonnaise nor the ketchup was in the bag.\"", grading: {type: decision, decision: refund, amount: 2.4}}
