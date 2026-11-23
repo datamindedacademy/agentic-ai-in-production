@@ -8,3 +8,10 @@ dist/
 .slidev/
 source-material/
 wip.md
+.env
+runs/
+.playwright-cli/
+
+# Local notes and prompts for making the content, not part of the lab
+context/
+.impeccable/
