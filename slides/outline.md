@@ -1,6 +1,6 @@
 # Agents in production
 
-**Module:** Agents in production, 2h theory (the 2h hands-on load-testing lab is a separate deck). Level: intermediate.
+**Module:** Agents in production, 2h theory and a 2h hands-on lab on cost (slides 60 to 73). Level: intermediate.
 
 **Timing:** Intro and build or buy 18 · Is it safe? 47 (goal and what can go wrong 7, access 20, attackers and power 20) · Break 10 · Will it scale? 20 · What does it cost? 20 · Wrap-up 5 = 120 min.
 
@@ -472,7 +472,7 @@
 - **Title**: What to measure in a load test
 - **Narrative**: Requests per second is the wrong ruler for an agent. A web page answers in milliseconds, an agent thinks for a minute, so requests per second tells you little. This is what a load test looks like instead. Simulated users on the left, your stack in the middle, the model on the right. [click] You add users step by step, and you watch how long the slowest 5% of answers take. The dashed line is good enough: the target we set at the start, the same 95%. [click] The trick: run it first with a fake model. That is a tiny server that stands in for the model: it waits about as long as the real one would and always sends back the same answer, for free. Now anything that slows down is yours. Waiting time stays flat, then suddenly jumps, like a motorway that flows at full speed until a few more cars turn it into a jam. That knee is the limit of your own stack. Where the line crosses good enough, look straight down at the users. That is how many your stack holds. For us that first limit was the database. Backup has the story. [click] Then swap in the real model and run it again. Answers are slower, and at some point the provider starts saying "too many requests", the 429. That is your quota. It is a different limit from the first one, and you fix it with the provider, not in your code.
 - **Visual**: Top: the test rig as a strip, always visible: "Simulated users" → "Your stack" (Entrypoint · Orchestration · Internal knowledge) → a dashed "Model" box. Below: a schematic load-test chart, "Test time" on the x-axis, "Slowest 5% of answers" on the y-axis, no legend, and a horizontal dashed line "good enough" (the target from 41). Click 1: a lilac staircase of users as a low band under the lines, labelled "USERS". Click 2: the Model box becomes navy "Fake model" (same answer, real delay), with "Run 1 finds: your stack's limit" next to it; the fake-model line appears, flat, then a knee circled and labelled "knee"; where it crosses "good enough" a coral circle drops a dotted line to the users, labelled "your max users". Click 3: the box becomes violet "Real model" (your provider), with "Run 2 finds: your quota"; the fake line dims, the real-model line appears higher, with coral dots stacking up on it in later steps, labelled "429 · too many requests". No numbers on the axes: illustrative, not real data. The word "gateway" is not used here, the cost section uses it for the model gateway.
-- **Linked content**: [Premai: load testing LLMs](https://blog.premai.io/load-testing-llms-tools-metrics-realistic-traffic-simulation-2026); backup 65
+- **Linked content**: [Premai: load testing LLMs](https://blog.premai.io/load-testing-llms-tools-metrics-realistic-traffic-simulation-2026); backup 78
 - **TODO**: `[verify]` the Premai link and that it supports the fake-versus-real split. The split is the speaker's own practice. Time to first token and tokens per second were dropped from the slide; add them to the notes if the lab measures them.
 
 ## 45. What we hit: the tool protocol
@@ -625,15 +625,131 @@
 
 ## 60. Bridge to the lab
 
-- **Section**: Wrap-up
+- **Section**: Lab
 - **Beat**: none
-- **Title**: The lab: break an agent on purpose
-- **Narrative**: In the lab you take question 2, will it scale, and answer it yourself. You do what we did for the knowledge agent. [click] Set the target: the traffic you expect, [click] run the load test, [click] find the first thing that breaks, [click] fix it and run again. Is it your stack, your database or your provider's quota? Go and break it.
-- **Visual**: The anchor in the top-right corner from arrival, as on the goal slides (`DmAnchor compact current="scale"`): safety ticked, "Will it scale?" lit. Horizontal `DmSteps`, one step per click, labels in sentence case: "Set the target" · "Run the load test" · "Find what breaks first" · "Fix it, run again". On click 4, a violet loop arrow from the last step back to the second, labelled "REPEAT", with three outline chips under it: "your stack" · "your database" · "your provider's quota". Before the first click only the title and the anchor show.
-- **Linked content**: none
-- **TODO**: Align the steps with the actual lab exercises once they exist.
+- **Title**: The lab: bring down the bill
+- **Narrative**: In the lab you take question 3, what does it cost, and answer it yourself, on an agent that already works. The model is fixed, so every saving has to come from how the agent is built. [click] First you read the bill before you touch anything. [click] Then the first saving together: you rebuild the complaint desk, with code for the rules and one model call for the reading. [click] And then the rest of the bill is yours: three savings that hold, and one change that sounded good and did not pay. We end with a debrief on your bills.
+- **Visual**: The anchor in the top-right corner, as on the goal slides (`DmAnchor compact current="cost"`). Horizontal `DmSteps`, one step per click, labels in sentence case: "Know your bill" · "Rebuild the complaint desk" · "Three savings, one that did not pay". Under each step a muted line with its time: "20 min" · "30 min" · "50 min". Before the first click only the title and the anchor show.
+- **Linked content**: `exercises/README.md`
 
-## 61. End
+## 61. Rita's frituur `[added]`
+
+- **Section**: Lab
+- **Beat**: none
+- **Title**: Rita's frituur, now 50 shops
+- **Narrative**: Meet Rita. Frituur 't Visserke started as one shop on a market square. It became a franchise of 50 shops, and all 50 share one assistant. Everything about the frituur is made up, so the model can't answer from memory and has to look it up. People reach it through three doors. [click] Customers ask on the website chat: how much is a large fries? [click] Customers who are unhappy fill in the complaint form, and the assistant looks up the order, applies the refund rules and offers something. [click] And Rita and her staff ask about the business: revenue, orders, what the delivery app costs them. It works. Then the invoice of the model provider arrived.
+- **Visual**: As in the evaluation deck: the frietkot photo on the left, a `Chat` on the right (class `lab-chat lab-chat-sm`), one door per click. Click 1: Jens, "Website chat": "How much is a large fries?"; bot: "EUR 4.70." Click 2: Jens, "Complaint form": "Order 17280: my fries were cold when the delivery arrived."; bot: "Sorry about that. Here is a voucher of EUR 10.00 for your next order. DECISION: voucher 10.00" (the decision line in monospace). Click 3: Rita: "How much commission did we pay the delivery app for October 2026?"; bot: "EUR 1,302.70." Answers are the answer keys of c01, k01 and q15 in `questions.yaml`.
+- **Linked content**: photo by Wouter Hagens, Wikimedia Commons, CC BY-SA 3.0
+
+## 62. Three doors, one agent `[added]`
+
+- **Section**: Lab
+- **Beat**: none
+- **Title**: Three doors, one agent
+- **Narrative**: Behind the three doors there is one agent. In the code a door is called a job: customer, complaint, rita. Every question goes to the same agent, with one long system prompt and four tools, from "how much is a large fries?" to the revenue of October. The tools read the frituur's world: a database and three documents. [click] The agent works in a loop: the model picks a tool, reads the result, picks again, until it writes the answer. Every turn of that loop is a model call, and every model call is on the bill. [click] One thing to remember for the exercises: the assistant gets the job, not the kind of question. Production knows which door a question came through. It does not know what the question is.
+- **Visual**: One SVG diagram, left to right. Three door pills stacked on the left, each with a Phosphor icon and its job in monospace: "Website chat · customer", "Complaint form · complaint", "Rita and her staff · rita". Three arrows converge on one navy box "One agent" with the line "one long prompt · four tools". From it, four tool names in violet monospace (`get_menu`, `get_allergens`, `read_document`, `query_database`) fanning out to a grey panel "frituur.db + 3 documents". Click 1: a violet loop arrow around the agent box with the label "every turn = a paid model call". Click 2: a navy callout under the doors: "It knows the door, not the question."
+- **Linked content**: `exercises/README.md`
+
+## 63. The bill, line by line `[added]`
+
+- **Section**: Lab
+- **Beat**: none
+- **Title**: The bill, line by line
+- **Narrative**: Not every question costs the same, and not every question comes in as often. So the lab sorts them into six kinds. Customers ask four of them: lookups, look-alikes that read like a lookup but take a sum or a date, allergens and the house rules. The complaint form and Rita each have one. Look at the volumes: 10,000 lookups a day over 50 shops, 750 questions from Rita. [click] Every kind is one line of the bill: what one question costs, times how many come in a day, times 30. A price lookup costs about $0.00046. Nothing. Times 10,000, times 30: $138 a month. So a line can be big for two reasons: the question is dear, or there are many of them. [click] And a lower bill only counts if the assistant is still good: every job passes at least 90% of its answers, and every allergen answer is right, every time. A wrong allergen answer puts someone in hospital. A cheap assistant that gives wrong answers is no saving.
+- **Visual**: Six rows, one per kind, sorted by volume: kind in monospace, a short example in muted text, and a horizontal bar for questions per day with the number at its end. Bars coloured by door: customer kinds violet, complaint navy, rita lilac, with a small legend. lookup 10,000 · complaint 3,000 · allergens 2,500 · lookalike 2,000 · rita 750 · rules 500. Click 1: under the rows, the formula as a strip: "one line = $ per question × per day × 30", with the worked example below in monospace: "lookup: $0.00046 × 10,000 × 30 = $138 per month". Click 2: two check chips on the right: "Every job ≥ 90% right" and "Every allergen answer right", under the small cap "THE BILL COUNTS ONLY IF".
+- **Linked content**: `exercises/README.md`
+
+## 64. Exercise 1: the question `[added]`
+
+- **Section**: Lab
+- **Beat**: none
+- **Title**: Exercise 1: Know your bill
+- **Narrative**: Here is the bill for one month, the six lines without the amounts. You know the volumes and you know how one line is worked out. Which line do you expect to be the biggest? And why: because one question is dear, or because there are so many? Let the room answer. Don't give the answer: they measure it in the exercise.
+- **Visual**: A receipt card in the centre: header "Model provider · monthly bill" over a dashed rule, then six lines with the kind in monospace on the left and "$ ?" on the right, a dashed rule and "Total $ ?". On the right of the receipt, in violet: "Which line is the biggest?"
+- **Linked content**: none
+
+## 65. Exercise 1: your turn `[added]`
+
+- **Section**: Lab
+- **Beat**: none
+- **Title**: Exercise 1: Your turn
+- **Narrative**: Don't guess, measure. You change no code in this exercise. [click] Ask one question through each door and read what it did and what it cost. [click] Run the baseline: 135 answers, two to three minutes, about ten cents. [click] Fill in the bill and read it: which line is the biggest, how many model calls a price lookup takes, which kinds think the most. [click] And the important one: write down every way you can think of to make this bill smaller. Theory is fine. For each idea, which line it hits and what it could break. Aim for five, and keep the list: exercise 3 starts from it. Twenty minutes.
+- **Visual**: As the your-turn slide of the evaluation deck: an open track with four steps, one per click, each a navy circle with a white Phosphor icon and a two-line label above it; the newest step violet. "Ask through each door" (i-ph-door-open-bold) · "Run the baseline" (i-ph-play-bold) · "Read the bill" (i-ph-receipt-bold) · "List five ideas" (i-ph-lightbulb-bold). Below: the task line "Measure the bill, read it line by line, and list five ideas to cut it. Change no code." and the meta line "`exercises/exercise1` · 20 minutes".
+- **Linked content**: `exercises/exercise1/README.md`
+
+## 66. Stuck on exercise 1? `[added]`
+
+- **Section**: Lab
+- **Beat**: none
+- **Title**: Stuck on exercise 1?
+- **Narrative**: For when someone is stuck; the slide says where to look, the notes say what to tell them. The lookups are the biggest line: one is cheap, and there are 10,000 a day. A price lookup makes three or four model calls: one to pick the tool, one to write the answer, one for the checker. Each call of the agent sends the whole prompt and all four tool descriptions again; the checker's call is small, it gets only the question and the answer. Thinking tokens are output tokens, the dear side: $0.47 against $0.15 per million. The two things added later: the checker, a second model call on every answer, added after a wrong allergen answer, and the timestamp at the top of the prompt, added for "are you open right now?", which breaks the cache. And the same assistant came out at $338 one day and $390 three days later: a saving under 10% is not shown by one run.
+- **Visual**: The lab hint list, three items. "Which line to start with?" / "A line is two numbers: $ per question × per day. Look at both." · "Which calls did the customer need?" / "Count the model calls in one trace in Phoenix." · "Out of ideas?" / "Every idea cuts the calls, the tokens per call or the price per token."
+- **Linked content**: `exercises/exercise1/hints.md`; `exercises/TRAINER.md`
+
+## 67. Exercise 2: the question `[added]`
+
+- **Section**: Lab
+- **Beat**: none
+- **Title**: Exercise 2: Rebuild the complaint desk
+- **Narrative**: The first saving we do together. Complaints: 3,000 a day, and one of the dearest questions on the bill. This is one of them. To answer it, today's agent does six things: it finds the order, reads the refund rules, picks the rule that applies, works out the amount, reads what the customer is complaining about, and writes a friendly reply. It does all six with the model, over three or four model calls. Which of these steps need a model? Let the room answer.
+- **Visual**: The complaint at the top, in the large lab question style: "Order 17280: “My fries were cold when the delivery arrived.”" Below it, six step chips in a row of three and a row of three, all neutral, each with an icon: "Find the order" · "Read the refund rules" · "Pick the rule" · "Work out the amount" · "Read the complaint" · "Write the reply". Below, in violet: "Which steps need a model?"
+- **Linked content**: `exercises/exercise2/README.md`
+
+## 68. Exercise 2: your turn `[added]`
+
+- **Section**: Lab
+- **Beat**: none
+- **Title**: Exercise 2: Your turn
+- **Narrative**: Two of them. Reading what the customer means, and writing the reply. Finding an order is the same query every time, the refund rules are four lines of if, the amount is arithmetic. [click] So you rebuild the desk: code does the steps with one right answer, and the model does the reading and the writing in one call, without tools. desk.py has the code steps ready, with tests. What is missing is handle(), the function that puts them together. Then you ask: does that one call still need to think? Switch thinking off for that call, and measure. And last, 18 complaints the desk has never seen. Thirty minutes.
+- **Visual**: Two lanes, as in the exercise README. Top lane, "TODAY", always visible: "Complaint" → three violet model boxes "Model: picks SQL and the rules" → "Model: rule, amount, reply" → "Model: the checker" → "Reply + DECISION". Click 1: bottom lane, "THE DESK": "Complaint" → navy code box "get_order()" → one violet box "Model, no tools: what is it about? + reply" → navy code box "decide()" → "Reply + DECISION". Small legend: navy = code, violet = model. Below: the task line "Write handle(), measure it, switch thinking off, and run 18 complaints it has never seen." and the meta line "`exercises/exercise2` · 30 minutes".
+- **Linked content**: `exercises/exercise2/README.md`
+
+## 69. Stuck on exercise 2? `[added]`
+
+- **Section**: Lab
+- **Beat**: none
+- **Title**: Stuck on exercise 2?
+- **Narrative**: The model writes the reply before the code knows the offer. Let it write a placeholder, {offer}, and fill it in from OFFER in desk.py after decide(). Thinking off goes on the desk's call only: run_agent with reasoning=THINKING_OFF. When the model's JSON is broken, a crash is a fail: solution/desk.py shows one way out. The numbers I measured: today's agent $0.00090 a complaint, 35 of 36, 3.4 model calls. The desk with thinking on $0.00026, 36 of 36, one call. Thinking off $0.00007, 36 of 36. Most of the saving comes from the rebuild; the switch is free only because code now does the planning. Thinking off on the general agent went to 26 of 36 and got dearer, 5.2 calls per answer.
+- **Visual**: The lab hint list, three items. "How does the offer get into the reply?" / "Let the model write {offer}, and fill it in with code from OFFER." · "Where does thinking go off?" / "Only in the desk's model call: reasoning=THINKING_OFF." · "The JSON is broken?" / "A crash is a fail. solution/desk.py shows one way."
+- **Linked content**: `exercises/exercise2/hints.md`; `exercises/TRAINER.md`
+
+## 70. Exercise 3: the question `[added]`
+
+- **Section**: Lab
+- **Beat**: none
+- **Title**: Exercise 3: The rest of the bill
+- **Narrative**: This is the bill you start exercise 3 from, with the finished desk in place. The complaints line went from $78 to $6 a month. The bill went from $390 to $274. Be honest about that drop: $72 of the $116 is the desk. The rest is the difference between two runs, the lookups and the allergens came out cheaper and nothing changed there. What is left of the bill is yours. Take your list of ideas from exercise 1. You have seen two patterns work now: code where there is one right answer, and thinking only where there is something to think about. Where would you cut next? Let the room answer.
+- **Visual**: The bill as six horizontal bars, sorted by size, $ per month at the end of each bar: lookup $141 · allergens $56 · lookalike $43 · rita $17 · rules $11 · complaint $6. The complaint bar is violet, with the grey outline of its old length ($78) behind it. A total line under the bars: "$390 → $274 per month". Below, in violet: "Where would you cut next?" Numbers from the trainer's run of 23 November 2026.
+- **Linked content**: `exercises/TRAINER.md`
+
+## 71. Exercise 3: your turn `[added]`
+
+- **Section**: Lab
+- **Beat**: none
+- **Title**: Exercise 3: Your turn
+- **Narrative**: The goal: three changes that bring the bill down and still count, and one change that sounded good and did not pay. That last one is no consolation prize: knowing what does not work, with the numbers, is what you bring back to your own project. Work the same way every time. [click] Predict: write down what you expect it does to the bill and to the quality. [click] Change one thing. [click] Measure: one kind on its own while you build, the whole set for a bill. [click] Keep it, or put it back. And go round again. Fifty minutes.
+- **Visual**: A closed loop track, as the your-turn slide of the evaluation deck, with four steps, one per click, each a navy circle with a white Phosphor icon and a label above it; the newest step violet. "Predict" (i-ph-note-pencil-bold) · "Change one thing" (i-ph-wrench-bold) · "Measure" (i-ph-scales-bold) · "Keep or put back" (i-ph-arrow-u-up-left-bold). Below: the task line "Three changes that bring the bill down and still count, and one change that did not pay." and the meta line "`exercises/exercise3` · 50 minutes".
+- **Linked content**: `exercises/exercise3/README.md`
+
+## 72. Stuck on exercise 3? `[added]`
+
+- **Section**: Lab
+- **Beat**: none
+- **Title**: Stuck on exercise 3?
+- **Narrative**: The leads, from hints.md. The checker changes no answer: its verdict is stored and nobody reads it; in my run it flagged seven right allergen answers and passed the one wrong one. The timestamp at the top of the prompt breaks the cache: move it to the end or drop it. A customer agent needs a short prompt and three tools, no SQL. Code can answer a plain price from get_menu, but "4 small fries" looks the same to a simple pattern: a code path that is not sure hands over to the model, and check the lookalike line after every change. Changes that often do not pay: thinking off on the general agent, trimming a few lines of the prompt, a lower step limit. The solution came out at $93 a month, 133 of 135.
+- **Visual**: The lab hint list, three items. "Out of ideas?" / "Code where there is one right answer. Thinking only where there is something to think about." · "Saved less than 10%?" / "Run it again. The same assistant cost $338 one day and $390 three days later." · "Still stuck?" / "Open hints.md."
+- **Linked content**: `exercises/exercise3/hints.md`; `exercises/TRAINER.md`
+
+## 73. Debrief `[added]`
+
+- **Section**: Lab
+- **Beat**: none
+- **Title**: Debrief: your bill
+- **Narrative**: Twenty minutes. Where did your bill end up, and does it still count? Which three changes did you keep? [click] One way to end up is about $93 a month, three quarters down, with 133 of 135 right. [click] Now the more useful question: which change did not pay? What did you expect, what did you measure, and why do you think it went that way? Mine: thinking off on the customer agent. It hardly thinks, so it saved about $4 a month, and two allergen answers of 15 went wrong.
+- **Visual**: Vertical bars of the monthly bill, left to right: "Start" $390 (navy), "After the desk" $274 (navy), "Yours" (dashed outline, "$ ?"). Click 1: a fourth bar "One solution" $93 (violet). Click 2: on the right, in violet: "Which change did not pay, and why?"
+- **Linked content**: `exercises/TRAINER.md`
+
+## 74. End
 
 - **Section**: Wrap-up
 - **Beat**: none
@@ -643,7 +759,7 @@
 - **Visual**: Thanks layout.
 - **Linked content**: none
 
-## 62. Pre- vs post-filtering
+## 75. Pre- vs post-filtering
 
 - **Section**: Backup
 - **Beat**: none
@@ -653,7 +769,7 @@
 - **Linked content**: Source S47; [OpenFGA: authorization for RAG](https://openfga.dev/docs/modeling/agents/rag-authorization)
 - **TODO**: `[verify]` "[speaker: say which search filters before, which after]": name which of the knowledge agent's searches filter before and which after, or drop the sentence.
 
-## 63. Isolation levels
+## 76. Isolation levels
 
 - **Section**: Backup
 - **Beat**: none
@@ -663,7 +779,7 @@
 - **Linked content**: [gVisor docs](https://gvisor.dev/docs/); [AWS Bedrock AgentCore runtime security](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-security-best-practices.html)
 - **TODO**: Used only if someone asks how strong a sandbox needs to be. Product examples for each step are spoken only. If managed sandbox providers are mentioned aloud, check their current docs first; comparison blogs conflict.
 
-## 64. Database bottleneck
+## 77. Database bottleneck
 
 - **Section**: Backup
 - **Beat**: none (backup)
@@ -673,7 +789,7 @@
 - **Linked content**: Source S23, S24
 - **TODO**: `[verify]` the figures (800 partitions, 2,500 and 40,000 capacity units, about 16) are the source slide's; confirm they are still right now that the unit name is generic.
 
-## 65. Caching rules
+## 78. Caching rules
 
 - **Section**: Backup
 - **Beat**: none

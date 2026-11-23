@@ -301,26 +301,91 @@ outline: 60
 ---
 
 ---
-src: ./pages/61-end.md
+src: ./pages/61-rita-s-frituur.md
 outline: 61
 ---
 
 ---
-src: ./pages/62-backup-pre-vs-post-filtering.md
+src: ./pages/62-three-doors-one-agent.md
 outline: 62
 ---
 
 ---
-src: ./pages/63-backup-isolation-levels.md
+src: ./pages/63-the-bill-line-by-line.md
 outline: 63
 ---
 
 ---
-src: ./pages/64-backup-database-bottleneck.md
+src: ./pages/64-exercise-1-know-your-bill.md
 outline: 64
 ---
 
 ---
-src: ./pages/65-backup-caching-rules.md
+src: ./pages/65-exercise-1-your-turn.md
 outline: 65
+---
+
+---
+src: ./pages/66-stuck-on-exercise-1.md
+outline: 66
+---
+
+---
+src: ./pages/67-exercise-2-rebuild-the-complaint-desk.md
+outline: 67
+---
+
+---
+src: ./pages/68-exercise-2-your-turn.md
+outline: 68
+---
+
+---
+src: ./pages/69-stuck-on-exercise-2.md
+outline: 69
+---
+
+---
+src: ./pages/70-exercise-3-the-rest-of-the-bill.md
+outline: 70
+---
+
+---
+src: ./pages/71-exercise-3-your-turn.md
+outline: 71
+---
+
+---
+src: ./pages/72-stuck-on-exercise-3.md
+outline: 72
+---
+
+---
+src: ./pages/73-debrief.md
+outline: 73
+---
+
+---
+src: ./pages/74-end.md
+outline: 74
+---
+
+---
+src: ./pages/75-backup-pre-vs-post-filtering.md
+outline: 75
+---
+
+---
+src: ./pages/76-backup-isolation-levels.md
+outline: 76
+---
+
+---
+src: ./pages/77-backup-database-bottleneck.md
+outline: 77
+---
+
+---
+src: ./pages/78-backup-caching-rules.md
+outline: 78
 ---
