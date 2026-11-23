@@ -1,34 +1,37 @@
-# Course name
+# Agents in production
 
 [![Dataminded Academy](https://raw.githubusercontent.com/datamindedacademy/branding/main/assets/badge.svg)](https://github.com/datamindedacademy)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/datamindedacademy/REPO-NAME)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/datamindedacademy/agentic-ai-in-production)
 
-> **TODO:** replace `REPO-NAME` in the Codespaces badge above with this repository's
-> name. The link does not work until you do.
-
-One paragraph on what this course covers and who it is for.
+Your agent works on your laptop. This course is about what comes after that. Two hours of theory on the three questions production asks (is it safe? will it scale? what does it cost?), and two hours of hands-on on the last one: you get an assistant that works, and you bring its bill down without breaking its answers. It is for people who did the earlier modules: foundations, context engineering, harness engineering and agent evaluation.
 
 ## Getting started in GitHub Codespaces
 
-Click the badge above, or **Code → Codespaces → Create codespace on main** on the
-repository page. The devcontainer builds Python 3.14 and `uv`, then runs `uv sync`.
-The first build takes a few minutes.
+Click the badge above, or **Code → Codespaces → Create codespace on main** on the repository page. Codespaces asks for one secret, `LLM_API_KEY`: your OpenRouter key. The devcontainer builds Python 3.14 and `uv`, installs the three exercises and opencode, and starts Phoenix. The first build takes a few minutes.
 
 ## Getting started locally
 
-You need [uv](https://docs.astral.sh/uv/getting-started/installation/). Then:
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/). Then copy `exercises/.env.example` to `exercises/.env`, fill in your OpenRouter key, and install the exercise you work on:
 
 ```bash
+cd exercises/exercise1
 uv sync
+uv run phoenix serve    # in a second terminal, for the traces
 ```
 
 Run anything through `uv run`.
 
 ## The exercises
 
+Start with [`exercises/README.md`](exercises/README.md): the use case, the bill and the rules. Then the three exercises, each in its own folder:
+
 | Folder | Topic |
 | ------ | ----- |
-| [`1-first-topic`](1-first-topic/) | What they practice here |
+| [`exercise1`](exercises/exercise1/) | Know your bill before you touch it |
+| [`exercise2`](exercises/exercise2/) | Rebuild the complaint desk |
+| [`exercise3`](exercises/exercise3/) | Three savings, and one change that did not pay |
+
+Trainers: [`exercises/TRAINER.md`](exercises/TRAINER.md) has the timing, the measurements and the solutions.
 
 ## Working on the slides
 
@@ -43,21 +46,6 @@ npm run pptx    # export to PowerPoint
 
 The outline is the source of truth: change `outline.md` first, then ask Claude Code to update the slides from the outline. Never edit `slides.md` on its own.
 
-## Reference
-
-- Links to the docs participants will need.
-
 ## License
 
 [MIT](LICENSE).
-
----
-
-## Using this template
-
-1. **Use this template** on GitHub, or `gh repo create datamindedacademy/<name> --template datamindedacademy/academy-template --public`.
-2. Replace `REPO-NAME` in the Codespaces badge above with the new repository name.
-3. Set the title, the intro paragraph and the exercise table.
-4. Set the copyright year and holder in `LICENSE` if they differ.
-5. Rename the project in `pyproject.toml` and `.devcontainer/devcontainer.json`.
-6. Delete this section.
