@@ -105,6 +105,37 @@ uv run frituur ask "How much is a large fries?"
 
 If that prints an answer and a cost, you are set.
 
+## Finding your way in Phoenix
+
+One full run is 135 questions, and every one of them leaves a trace. You never have to scroll through all of that.
+
+A trace is one question. On top is the `question` span, with the question and the final answer. Under it there is one `frituur_agent` span per agent that ran, and inside each of those the model calls and the tool calls:
+
+```text
+question              the question, the final answer and the grade of the eval
+  frituur_agent       one agent run
+    Agent.arun        the same run, as the agent framework reports it
+      OpenAILike...   a model call
+      get_menu        a tool call
+      OpenAILike...   a model call
+  frituur_agent       a second agent run, if there was one
+```
+
+Three ways to get to the trace you need:
+
+- **One question.** `uv run frituur ask "..."` prints a `Trace:` link. That is the quickest way to look at what the assistant does with a question.
+- **One run.** `uv run eval run` ends with `All traces of this run:` and a link. It opens only the traces of that run.
+- **One kind of trace.** In the project `frituur`, type a filter in the bar above the table:
+
+  ```text
+  name == 'question'                                             one row per question
+  metadata['question_id'] == 'k03' and name == 'question'        the attempts on question k03
+  annotations['eval_result'].label == 'fail'                     the answers that failed
+  metadata['run_label'] == 'baseline' and name == 'question'     the run you labelled baseline
+  ```
+
+  The question ids are the ones in the report of the eval (`c01`, `k03`, ...). More on filters in the [Phoenix docs](https://arize.com/docs/phoenix/tracing/how-to-tracing/filter-expressions).
+
 What is in an exercise folder:
 
 | Path | What it is |

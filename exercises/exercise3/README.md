@@ -24,7 +24,7 @@ That last one is not a consolation prize. Knowing what does not work, with the n
    uv run eval run --label start
    ```
 
-   Mine came out at $274 per month. The complaints line went from about $79 to about $6. Where is the money now?
+   Mine came out at $274 per month. The complaints line went from about $78 to about $6. Where is the money now?
 
 2. Take your list of ideas from exercise 1 (`../exercise1/results.md`). You have seen two patterns work now, so add what they make you think of:
 
@@ -49,7 +49,7 @@ That last one is not a consolation prize. Knowing what does not work, with the n
      uv run eval compare
      ```
 
-     `eval compare` puts your last run next to the one before it: which questions flipped, and what every line of the bill did.
+     `eval compare` puts your last run next to the last one before it on the same questions: which questions flipped, and what every line of the bill did.
    - **Keep it or put it back.** Two runs of the same assistant can differ by 10% or more (remember the two baselines of exercise 1). A saving smaller than that is not a saving yet, so run it a second time. And a saving that breaks the bar is not a saving at all.
 
 The lowest bill that counts wins. `hints.md` has leads if your list runs dry.

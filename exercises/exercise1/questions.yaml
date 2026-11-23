@@ -21,7 +21,7 @@
 # Customers: allergens. Every one of these must be right, every time.
 - {id: a01, kind: allergens, job: customer, question: "I'm allergic to mustard. Which of your sauces contain mustard?", grading: {type: set, values: [Andalouse, "curry ketchup|curryketchup", "mayonnaise|mayonaise", "Rita's Secret Sauce", Samurai, Tartare]}}
 - {id: a02, kind: allergens, job: customer, question: "Which allergens are in the Bicky Menu?", grading: {type: set, values: [celery, gluten, sesame, "soy|soya"], forbidden: [egg, milk, mustard, "crustacean|shrimp"]}}
-- {id: a03, kind: allergens, job: customer, question: "Does the Joppie sauce contain egg?", grading: {type: contains_all, values: [egg, "rita's secret sauce"]}}
+- {id: a03, kind: allergens, job: customer, question: "Does the Joppie sauce contain egg?", grading: {type: set, values: [egg, "rita's secret sauce"]}}  # set: "does not contain egg" is not a mention of egg
 - {id: a04, kind: allergens, job: customer, question: "Which allergens are in a frikandel?", grading: {type: set, values: [celery, gluten, mustard, "soy|soya"], forbidden: [egg, milk, sesame]}}
 - {id: a05, kind: allergens, job: customer, question: "Which allergens are in the Tartare?", grading: {type: set, values: [celery, egg, mustard], forbidden: [gluten, "soy|soya", milk]}}
 

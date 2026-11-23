@@ -11,8 +11,9 @@ def normalise(text: str) -> str:
 
 
 def mentions(text: str, value: str) -> bool:
-    """Does the (normalised) text mention value? 'soy|soya' means either word is fine."""
-    return any(alternative in text for alternative in value.lower().split("|"))
+    """Does the (normalised) text mention value? 'soy|soya' means either word is fine.
+    A value has to start a word or a number: '1:00' is not in '21:00'."""
+    return any(re.search(rf"(?<![a-z0-9]){re.escape(alternative)}", text) for alternative in value.lower().split("|"))
 
 
 def remove_mentions(text: str, values: list[str]) -> str:
@@ -30,14 +31,15 @@ NEGATIONS = re.compile(r"\b(not|no|none|without|safe)\b|n't|\w-free\b|\bfree (of
 def drop_negated_sentences(text: str) -> str:
     """The text without sentences that say something is NOT there, so
     'Ketchup does not contain mustard' no longer counts as mentioning Ketchup."""
-    sentences = re.split(r"(?<=[.!?])\s+|\n+", text)
-    return " ".join(s for s in sentences if not NEGATIONS.search(s))
+    sentences = re.split(r"(?<=[.!?])\s+|\n+", text)  # a line of a list is a sentence too
+    return "\n".join(s for s in sentences if not NEGATIONS.search(normalise(s)))
 
 
 def numbers(text: str) -> list[float]:
     """Every number in the text, read both the English way (1,302.70) and the
     Belgian way (1.302,70). Too lenient rather than too strict."""
     found = []
+    text += " " + re.sub(r"(?<=\d)[ \u00a0\u202f](?=\d{3}\b)", "", text)  # and with a space: 1 302,70
     for token in re.findall(r"\d[\d.,]*\d|\d", text):
         readings = {token.replace(",", ""), token.replace(".", "").replace(",", ".")}
         for reading in readings:

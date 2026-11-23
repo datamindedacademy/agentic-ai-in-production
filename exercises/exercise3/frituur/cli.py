@@ -9,6 +9,7 @@ import json
 
 from rich.console import Console
 from rich.markdown import Markdown
+from rich.markup import escape
 from rich.panel import Panel
 
 from frituur import config, tracing
@@ -25,14 +26,20 @@ def _short(text: str, limit: int = 300) -> str:
 def cmd_ask(args: argparse.Namespace) -> None:
     if tracing.setup():
         console.print(f"[dim]Tracing to Phoenix at {config.PHOENIX_URL}[/]")
+    elif config.TRACING:
+        console.print(f"[yellow]No traces: Phoenix does not answer at {config.PHOENIX_URL}. Start it with: uv run phoenix serve[/]")
     console.print(f"[bold]Q:[/] {args.question}  [dim]({args.job}, {config.MODEL})[/]")
-    result = answer(args.question, args.job, metadata={"run_label": "ask"})
+    trace = {"metadata": {"run_label": "ask"}}
+    with tracing.agent_span(args.question, name="question", kind="CHAIN", **trace) as span:  # one trace per question
+        result = answer(args.question, args.job, **trace)
+        span.set_output(result.answer or result.error or "")
+        result.trace_id = span.trace_id
     tracing.flush()
     for step in result.steps:
         console.print(f"  [cyan]→ {step.tool}[/]({json.dumps(step.arguments)})")
         console.print(f"    [dim]{_short(step.result)}[/]")
     if result.error:
-        console.print(f"[red]ERROR:[/] {result.error}")
+        console.print(f"[red]ERROR:[/] {escape(result.error)}")
         return
     console.print(Panel(Markdown(result.answer or "(empty answer)"), title="Answer", border_style="green"))
     console.print(

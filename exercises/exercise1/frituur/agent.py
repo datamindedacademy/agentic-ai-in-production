@@ -95,7 +95,8 @@ class AgentResult:
 
     def add(self, other: "AgentResult") -> None:
         """Put another model call (a checker, a classifier) on this question's bill."""
-        for name in ("model_calls", "input_tokens", "cache_read_tokens", "output_tokens", "reasoning_tokens", "cost"):
+        for name in ("model_calls", "input_tokens", "cache_read_tokens", "output_tokens", "reasoning_tokens",
+                     "cost", "seconds"):
             setattr(self, name, getattr(self, name) + getattr(other, name))
 
 
@@ -109,9 +110,9 @@ class _Model(OpenAILike):
     model_calls: int = 0
 
     async def ainvoke(self, *args, **kwargs):
-        self.model_calls += 1
-        if self.model_calls > config.MAX_STEPS:
+        if self.model_calls >= config.MAX_STEPS:
             raise StopAgentRun(TOO_MANY_STEPS)
+        self.model_calls += 1
         return await super().ainvoke(*args, **kwargs)
 
 
@@ -128,14 +129,14 @@ def run_agent(
     If Phoenix is running, the whole run is one trace; metadata (e.g. the run
     label and question id) is attached to it so you can filter on it."""
     if not config.API_KEY:
-        raise SystemExit("No API key found. Copy .env.example to .env and fill in LLM_API_KEY.")
+        raise SystemExit("No API key found. Copy exercises/.env.example to exercises/.env and fill in LLM_API_KEY.")
     agent = Agent(
         model=_Model(
             id=config.MODEL,
             base_url=config.BASE_URL,
             api_key=config.API_KEY,
             max_tokens=config.MAX_TOKENS,  # per model call
-            timeout=120,  # seconds: a call that hangs becomes an error, not a run that never ends
+            timeout=120,  # seconds per try, and the client tries three times: a call that hangs ends as an error
             extra_body={**_provider_routing(), **({"reasoning": reasoning} if reasoning else {})},
         ),
         system_message=system_prompt,  # sent as is: agno adds nothing to it

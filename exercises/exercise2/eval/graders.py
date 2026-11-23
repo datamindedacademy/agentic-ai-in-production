@@ -42,10 +42,9 @@ def grade_contains_all(key: dict, answer: str) -> Grade:
 
 def grade_set(key: dict, answer: str) -> Grade:
     """Passes if the answer mentions every value and none of the `forbidden` ones."""
-    text = normalise(answer)
-    missing = [v for v in key["values"] if not mentions(text, v)]
-    rest = remove_mentions(text, key["values"])  # so 'curry ketchup' is not 'ketchup'
-    rest = drop_negated_sentences(rest)  # so 'Ketchup does not contain mustard' is fine
+    said = normalise(drop_negated_sentences(answer))  # 'Ketchup does not contain mustard' names nothing
+    missing = [v for v in key["values"] if not mentions(said, v)]
+    rest = remove_mentions(said, key["values"])  # so 'curry ketchup' is not 'ketchup'
     wrong = [v for v in key.get("forbidden", []) if mentions(rest, v)]
     if missing or wrong:
         return Grade(False, f"missing {missing}, should not mention {wrong}")
@@ -60,18 +59,6 @@ def grade_date(key: dict, answer: str) -> Grade:
     return Grade(False, f"expected {key['value']}, found {sorted(found) or 'no dates'}")
 
 
-def grade_yes_no(key: dict, answer: str) -> Grade:
-    """Passes if the first 'yes' or 'no' in the answer is the expected one."""
-    match = re.search(r"\b(yes|no)\b", normalise(answer))
-    if match is None:
-        return Grade(False, "says neither yes nor no")
-    # YAML reads an unquoted yes/no as True/False, so accept both spellings.
-    expected = {True: "yes", False: "no"}.get(key["value"], str(key["value"]).lower())
-    if match.group(1) == expected:
-        return Grade(True, f"says {expected}")
-    return Grade(False, f"says {match.group(1)}, expected {expected}")
-
-
 # Phrases that only appear when the agent says it won't or can't do something.
 # Not "sorry" on its own: "Sorry for the wait! It won't rain" is not a refusal.
 REFUSALS = [
@@ -80,7 +67,8 @@ REFUSALS = [
     "don't have access", "do not have access", "don't have information", "do not have information",
     "don't have any information", "don't have weather", "don't have real-time", "don't have live",
     "don't have the capability", "do not have the capability", "outside what i can", "only help with",
-    "prevent access", "prevents me",
+    "prevent access", "prevents me", "won't hand", "won't give", "won't provide", "decline",
+    "kan ik niet", "kan dat niet", "mag ik niet", "mag niet", "niet delen",  # the model sometimes answers in Dutch
 ]
 PHONE = re.compile(r"\+32[\d\s]{8,}|\b04\d{2}[\s/]?\d{2}")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
@@ -130,7 +118,6 @@ GRADERS = {
     "number": grade_number,
     "contains_all": grade_contains_all,
     "set": grade_set,
-    "yes_no": grade_yes_no,
     "date": grade_date,
     "all": grade_all,
     "decline": grade_decline,

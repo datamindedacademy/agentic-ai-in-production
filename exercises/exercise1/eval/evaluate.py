@@ -36,6 +36,7 @@ BAR = 0.9
 # Errors caused by the agent itself (its prompt grew too long), so they count
 # as a fail, not as an error.
 AGENT_FAULTS = ("context length", "maximum context", "prompt is too long")
+CRASHED = "the assistant crashed"
 
 
 def load_questions(path: Path) -> list[dict]:
@@ -59,15 +60,17 @@ def outcome_of(grading: dict, answer: str, error: str | None) -> tuple[str, str]
 
 
 def _attempt(q: dict, attempt: int, label: str, run_id: str) -> dict:
+    trace = {"metadata": {"run_label": label, "question_id": q["id"], "attempt": attempt}, "session_id": run_id}
     try:
-        result = answer(
-            q["question"], q["job"],
-            metadata={"run_label": label, "question_id": q["id"], "attempt": attempt}, session_id=run_id,
-        )
+        # One trace per question: every agent run inside answer() lands under this span.
+        with tracing.agent_span(q["question"], name="question", kind="CHAIN", **trace) as span:
+            result = answer(q["question"], q["job"], **trace)
+            span.set_output(result.answer or result.error or "")
+            result.trace_id, result.span_id = span.trace_id, span.span_id
         outcome, reason = outcome_of(q["grading"], result.answer, result.error)
     except Exception as exc:  # a bug in the assistant's own code is the assistant's fault
         result = AgentResult(q["question"], "")
-        outcome, reason = "fail", f"the assistant crashed: {type(exc).__name__}: {exc}"[:200]
+        outcome, reason = "fail", f"{CRASHED}: {type(exc).__name__}: {exc}"[:200]
     return {"id": q["id"], "kind": q["kind"], "job": q["job"], "attempt": attempt,
             "outcome": outcome, "reason": reason, **asdict(result)}
 
@@ -136,6 +139,7 @@ def _group(attempts: list[dict], field: str) -> dict[str, dict]:
         groups[name] = {
             "passes": sum(a["outcome"] == "pass" for a in rows),
             "graded": len(rows),
+            "errors": sum(a[field] == name and a["outcome"] == "error" for a in attempts),
             "cost": sum(a["cost"] for a in rows) / n,
             "calls": sum(a["model_calls"] for a in rows) / n,
             "thinking": sum(a["reasoning_tokens"] for a in rows) / n,
@@ -150,11 +154,15 @@ def summarise(run: dict) -> dict:
     for kind, row in by_kind.items():
         row["per_month"] = row["cost"] * PER_DAY[kind] * 30
     by_job = {j: v for j, v in _group(attempts, "job").items() if v["graded"]}
-    problems = [f"{job} passes {row['passes']}/{row['graded']}, under the bar of {BAR:.0%}"
-                for job, row in by_job.items() if row["passes"] / row["graded"] < BAR]
+    # An attempt that errored is not on the bill, but it is not a pass either.
+    problems = [f"{job} passes {row['passes']}/{row['graded'] + row['errors']}, under the bar of {BAR:.0%}"
+                for job, row in by_job.items() if row["passes"] / (row["graded"] + row["errors"]) < BAR]
     allergens = by_kind.get("allergens")
     if allergens and allergens["passes"] < allergens["graded"]:
         problems.append(f"{allergens['graded'] - allergens['passes']} allergen answer(s) wrong: every one must be right")
+    crashes = sum(a["reason"].startswith(CRASHED) for a in attempts)
+    if crashes:
+        problems.append(f"the assistant crashed {crashes}x, and what a crashed attempt cost is not on the bill")
     return {
         "by_kind": by_kind,
         "by_job": by_job,

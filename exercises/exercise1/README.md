@@ -33,7 +33,7 @@ cd exercises/exercise1
    - Which line is the biggest? Is that because one question is dear, or because there are many?
    - How many model calls does a price lookup take? Which of them does the customer need?
    - The report has a column `thinking tokens`. Which kinds think the most? Which of them have something to think about?
-   - Read `frituur/assistant.py`. Two things in it were added after an incident. What does each one cost, and what does it buy?
+   - Read `frituur/assistant.py`. Two things in it were added later, one for a feature and one after an incident. What does each one cost, and what does it buy?
 
 4. Now the important one. Write down every way you can think of to make this bill smaller, in the ideas table in `results.md`. Theory is fine: you don't have to know how to build it yet. For each idea, write which line of the bill it hits and what it could break. Aim for five.
 

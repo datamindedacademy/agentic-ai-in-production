@@ -14,7 +14,7 @@ Two levels. Read the first, try again, and only then read the second.
 
 - The checker changes no answer: its verdict is stored and nobody reads it. Look at which answers it flagged, and whether they were wrong. Then decide what a guard on allergen answers is worth to you, and where it should sit.
 - Prompt caching works on the start of the prompt: everything after the first change is paid in full. Move what changes to the end, or drop it. The model already gets `Today is ...`.
-- A customer agent needs a short prompt and three tools (`get_menu`, `get_allergens`, `read_document`), not SQL. Fewer tool descriptions is fewer input tokens on every call.
+- A customer agent needs a short prompt and three tools (`get_menu`, `get_allergens`, `read_document`), not SQL. Fewer tool descriptions is fewer input tokens on every call. One trap: with a short prompt about a Belgian frituur this model slips into Dutch, and "Tartaarsaus" fails an allergen answer. Tell it that an English question gets an English answer.
 - Code can answer "How much is a large fries?" from `get_menu()`. But "How much are 4 small fries?" and "Are you open on 1 January?" look the same to a simple pattern. A code path that is not sure must hand over to the model. Check the `lookalike` line after every change.
 - Changes that often do not pay: thinking off on the general agent, trimming a few lines of the prompt, a lower step limit. Thinking off on a small customer agent saves little, because it hardly thinks, and it can cost you an allergen answer: run the allergens more often before you trust it (`--kind allergens --repeats 6`).
 

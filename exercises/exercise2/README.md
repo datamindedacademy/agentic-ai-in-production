@@ -37,7 +37,7 @@ Run the 12 complaints of the working set as they are today. It takes about a min
 uv run eval run --label baseline --kind complaint
 ```
 
-Open the trace of one of them in Phoenix. Most of the time you'll see this: a first model call that picks two tools, SQL to find the order and the document tool to read the house rules. A second model call that reads both results, picks the rule, works out the amount and writes the reply. And a third one, the checker you found in exercise 1. Sometimes the SQL is wrong the first time, and then it's four or five calls. Each call gets the full prompt and all four tools, and there is quite some thinking in between.
+Open the trace of one of them in Phoenix. Most of the time you'll see this: a first model call that picks two tools, SQL to find the order and the document tool to read the house rules. A second model call that reads both results, picks the rule, works out the amount and writes the reply. And a third one, the checker you found in exercise 1. Sometimes the SQL is wrong the first time, and then it's four or five calls. Each call of the agent gets the full prompt and all four tools, and there is quite some thinking in between.
 
 Now look at the work one piece at a time. Finding an order by its number is a query, and it's the same query every time. The refund rules are four lines of `if`. The amount is arithmetic. None of that needs a model. Two things do: reading what the customer is complaining about ("is this cold food or a missing item, and which item?") and writing a friendly reply.
 
@@ -87,7 +87,13 @@ What is missing is `handle()`, the function that puts them together. That one is
        ...
    ```
 
-4. Measure:
+4. Try it on one complaint first, and read the trace:
+
+   ```bash
+   uv run frituur ask 'Complaint about order 17280: "My fries were cold when the delivery arrived."' --job complaint
+   ```
+
+   Then measure:
 
    ```bash
    uv run eval run --label desk --kind complaint

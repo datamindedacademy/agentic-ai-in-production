@@ -16,7 +16,7 @@ What changed, against the assistant you started with:
 import json
 import re
 
-from frituur import desk
+from frituur import config, desk
 from frituur.agent import AgentResult, run_agent
 from frituur.tools import get_allergens, get_menu, read_document
 
@@ -26,7 +26,10 @@ CUSTOMER_PROMPT = """You answer customers of Frituur 't Visserke, a Belgian frit
 - Opening hours, how the food is made (vegetarian? vegan?), refunds, renamed products: read the
   document; never guess a rule.
 You have no business figures and you never share customer data. If you don't know, say so.
-Answer in the language of the question."""
+""" + f"Today is {config.TODAY:%A %-d %B %Y}.\n" + (  # the date, not the time: the same all day, so the cache holds
+    # A short prompt about a Belgian frituur pulls the model to Dutch: 'Tartaarsaus' failed the allergen bar.
+    "Answer in the language of the question: an English question gets an English answer. "
+    "Write product names as they are on the menu.")
 
 HOURS = ("Our opening hours: Monday closed. Tuesday to Thursday 11:30-14:00 and 17:00-22:00. "
          "Friday and Saturday 11:30-14:00 and 17:00-01:00. Sunday 11:30-14:00 and 17:00-22:00.")

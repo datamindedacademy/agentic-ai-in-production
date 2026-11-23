@@ -28,7 +28,3 @@ def question_change(before: dict | None, after: dict | None) -> str:
     )
     return direction if clear else f"{direction}?"
 
-
-def flaky(row: dict) -> bool:
-    """A question that both passed and failed in the same run."""
-    return 0 < row["passes"] < row["graded"]

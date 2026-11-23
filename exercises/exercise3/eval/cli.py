@@ -57,12 +57,12 @@ def _print_run(run: dict) -> None:
                      f"{row['thinking']:,.0f}", f"{row['cost']:.5f}", f"{row['per_month']:,.2f}")
     console.print(bill)
     for job, row in s["by_job"].items():
-        rate = row["passes"] / row["graded"]
-        colour = "green" if rate >= evaluate.BAR else "red"
-        console.print(f"{job:>10}: [{colour}]{rate:.0%}[/] passed ({row['passes']}/{row['graded']}), the bar is {evaluate.BAR:.0%}")
+        asked = row["graded"] + row["errors"]
+        colour = "green" if row["passes"] / asked >= evaluate.BAR else "red"
+        console.print(f"{job:>10}: [{colour}]{row['passes'] / asked:.0%}[/] passed ({row['passes']}/{asked}), the bar is {evaluate.BAR:.0%}")
     console.print(_verdict(s))
     console.print(f"[dim]{s['seconds']}s, {s['errors']} errors.  ✓ pass  ✗ fail  "
-                  "! error (network, rate limit, provider): not the assistant's fault, not counted[/]")
+                  "! error (network, rate limit, provider): not on the bill, and not a pass[/]")
 
 
 def cmd_run(args: argparse.Namespace) -> None:
@@ -73,6 +73,8 @@ def cmd_run(args: argparse.Namespace) -> None:
         questions = [q for q in questions if q["kind"] in args.kind]
     if tracing.setup():
         console.print(f"[dim]Tracing to Phoenix at {config.PHOENIX_URL}[/]")
+    elif config.TRACING:
+        console.print(f"[yellow]No traces: Phoenix does not answer at {config.PHOENIX_URL}. Start it with: uv run phoenix serve[/]")
     total = len(questions) * args.repeats
     console.print(f"Asking {len(questions)} questions x {args.repeats} to [bold]{config.MODEL}[/] ({total} runs)...")
     done = []

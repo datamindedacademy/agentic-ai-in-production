@@ -1,10 +1,12 @@
 """Send traces to Phoenix, if it is running.
 
 Start Phoenix in a second terminal with `uv run phoenix serve`, then open
-http://localhost:6006. Each question becomes one trace: our own agent span,
-with inside it what agno did, the model calls and the tool calls (traced
-automatically by the agno instrumentation). Each `frituur run` is one Phoenix
-session, so you can open all traces of a run together.
+http://localhost:6006. Each question becomes one trace. On top is the question
+span, with the final answer. Under it one frituur_agent span per agent run
+(so the checker sits next to the agent it checks), and inside that what agno
+did: the model calls and the tool calls (traced automatically by the agno
+instrumentation). Each `eval run` is one Phoenix session, so you can open all
+traces of a run together.
 
 If Phoenix is not running, tracing is off and nothing else changes.
 """
@@ -100,11 +102,14 @@ def agent_span(
     metadata: dict | None = None,
     session_id: str | None = None,
     system_prompt: str = "",
+    name: str = "frituur_agent",
+    kind: str = "AGENT",
 ) -> Iterator[_AgentSpan | _NoSpan]:
-    """One trace per question. metadata (e.g. run label, question id) is put
-    on every span inside it, so you can filter on it in Phoenix. The system
-    prompt goes in the metadata of this top span only, so you see it as soon
-    as you open a trace."""
+    """One span around an agent run, or (name="question") around a whole question.
+    Spans opened inside it land in the same trace. metadata (e.g. run label,
+    question id) is put on every span inside it, so you can filter on it in
+    Phoenix. The system prompt goes in the metadata of the agent's own span, so
+    you see it as soon as you open it."""
     if _tracer is None:
         yield _NoSpan()
         return
@@ -113,11 +118,11 @@ def agent_span(
     metadata = {"model": config.MODEL, "provider": config.PROVIDER, **(metadata or {})}
     with using_attributes(session_id=session_id or "", metadata=metadata):
         with _tracer.start_as_current_span(
-            "frituur_agent",
+            name,
             attributes={
-                "openinference.span.kind": "AGENT",
+                "openinference.span.kind": kind,
                 "input.value": question,
-                "metadata": json.dumps({**metadata, "system_prompt": system_prompt}),
+                "metadata": json.dumps({**metadata, **({"system_prompt": system_prompt} if system_prompt else {})}),
                 **({"session.id": session_id} if session_id else {}),
             },
         ) as span:
