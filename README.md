@@ -31,8 +31,6 @@ Start with [`exercises/README.md`](exercises/README.md): the use case, the bill 
 | [`exercise2`](exercises/exercise2/) | Rebuild the complaint desk |
 | [`exercise3`](exercises/exercise3/) | Three savings, and one change that did not pay |
 
-Trainers: [`exercises/TRAINER.md`](exercises/TRAINER.md) has the timing, the measurements and the solutions.
-
 ## Working on the slides
 
 Slides use [Slidev](https://sli.dev) with the local Dataminded theme in `slides/theme/`. Everything for the deck lives in `slides/`. The `.claude/skills/academy-slides/` skill holds the outline-to-slides workflow for Claude Code.

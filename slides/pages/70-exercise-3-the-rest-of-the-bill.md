@@ -9,7 +9,7 @@ tag: 'Lab'
 <!--
 This is the bill you start exercise 3 from, with the finished desk in place. The complaints line went from $78 to $6 a month. The bill went from $390 to $274. Be honest about that drop: $72 of the $116 is the desk. The rest is the difference between two runs, the lookups and the allergens came out cheaper and nothing changed there. What is left of the bill is yours. Take your list of ideas from exercise 1. You have seen two patterns work now: code where there is one right answer, and thinking only where there is something to think about. Where would you cut next? Let the room answer.
 
-Numbers from the trainer's run of 23 November 2026 (exercises/TRAINER.md).
+Numbers from the trainer's run of 23 November 2026.
 -->
 
 <svg class="dg" viewBox="0 0 860 280" style="margin-top: 0.4rem">

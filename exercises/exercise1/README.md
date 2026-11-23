@@ -30,7 +30,7 @@ cd exercises/exercise1
 
 3. Fill in the bill table in `results.md`. Then answer these, with the report and two or three traces in Phoenix:
 
-   - Which line is the biggest? Is that because one question is dear, or because there are many?
+   - Which line is the biggest? Is that because one question is expensive, or because there are many?
    - How many model calls does a price lookup take? Which of them does the customer need?
    - The report has a column `thinking tokens`. Which kinds think the most? Which of them have something to think about?
    - Read `frituur/assistant.py`. Two things in it were added later, one for a feature and one after an incident. What does each one cost, and what does it buy?

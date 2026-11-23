@@ -684,8 +684,7 @@
 - **Title**: Stuck on exercise 1?
 - **Narrative**: For when someone is stuck; the slide says where to look, the notes say what to tell them. The lookups are the biggest line: one is cheap, and there are 10,000 a day. A price lookup makes three or four model calls: one to pick the tool, one to write the answer, one for the checker. Each call of the agent sends the whole prompt and all four tool descriptions again; the checker's call is small, it gets only the question and the answer. Thinking tokens are output tokens, the dear side: $0.47 against $0.15 per million. The two things added later: the checker, a second model call on every answer, added after a wrong allergen answer, and the timestamp at the top of the prompt, added for "are you open right now?", which breaks the cache. And the same assistant came out at $338 one day and $390 three days later: a saving under 10% is not shown by one run.
 - **Visual**: The lab hint list, three items. "Which line to start with?" / "A line is two numbers: $ per question × per day. Look at both." · "Which calls did the customer need?" / "Count the model calls in one trace in Phoenix." · "Out of ideas?" / "Every idea cuts the calls, the tokens per call or the price per token."
-- **Linked content**: `exercises/exercise1/hints.md`; `exercises/TRAINER.md`
-
+- **Linked content**: `exercises/exercise1/hints.md`
 ## 67. Exercise 2: the question `[added]`
 
 - **Section**: Lab
@@ -711,8 +710,7 @@
 - **Title**: Stuck on exercise 2?
 - **Narrative**: The model writes the reply before the code knows the offer. Let it write a placeholder, {offer}, and fill it in from OFFER in desk.py after decide(). Thinking off goes on the desk's call only: run_agent with reasoning=THINKING_OFF. When the model's JSON is broken, a crash is a fail: solution/desk.py shows one way out. The numbers I measured: today's agent $0.00090 a complaint, 35 of 36, 3.4 model calls. The desk with thinking on $0.00026, 36 of 36, one call. Thinking off $0.00007, 36 of 36. Most of the saving comes from the rebuild; the switch is free only because code now does the planning. Thinking off on the general agent went to 26 of 36 and got dearer, 5.2 calls per answer.
 - **Visual**: The lab hint list, three items. "How does the offer get into the reply?" / "Let the model write {offer}, and fill it in with code from OFFER." · "Where does thinking go off?" / "Only in the desk's model call: reasoning=THINKING_OFF." · "The JSON is broken?" / "A crash is a fail. solution/desk.py shows one way."
-- **Linked content**: `exercises/exercise2/hints.md`; `exercises/TRAINER.md`
-
+- **Linked content**: `exercises/exercise2/hints.md`
 ## 70. Exercise 3: the question `[added]`
 
 - **Section**: Lab
@@ -720,7 +718,7 @@
 - **Title**: Exercise 3: The rest of the bill
 - **Narrative**: This is the bill you start exercise 3 from, with the finished desk in place. The complaints line went from $78 to $6 a month. The bill went from $390 to $274. Be honest about that drop: $72 of the $116 is the desk. The rest is the difference between two runs, the lookups and the allergens came out cheaper and nothing changed there. What is left of the bill is yours. Take your list of ideas from exercise 1. You have seen two patterns work now: code where there is one right answer, and thinking only where there is something to think about. Where would you cut next? Let the room answer.
 - **Visual**: The bill as six horizontal bars, sorted by size, $ per month at the end of each bar: lookup $141 · allergens $56 · lookalike $43 · rita $17 · rules $11 · complaint $6. The complaint bar is violet, with the grey outline of its old length ($78) behind it. A total line under the bars: "$390 → $274 per month". Below, in violet: "Where would you cut next?" Numbers from the trainer's run of 23 November 2026.
-- **Linked content**: `exercises/TRAINER.md`
+- **Linked content**: none
 
 ## 71. Exercise 3: your turn `[added]`
 
@@ -738,8 +736,7 @@
 - **Title**: Stuck on exercise 3?
 - **Narrative**: The leads, from hints.md. The checker changes no answer: its verdict is stored and nobody reads it; in my run it flagged seven right allergen answers and passed the one wrong one. The timestamp at the top of the prompt breaks the cache: move it to the end or drop it. A customer agent needs a short prompt and three tools, no SQL. Code can answer a plain price from get_menu, but "4 small fries" looks the same to a simple pattern: a code path that is not sure hands over to the model, and check the lookalike line after every change. Changes that often do not pay: thinking off on the general agent, trimming a few lines of the prompt, a lower step limit. The solution came out at $93 a month, 133 of 135.
 - **Visual**: The lab hint list, three items. "Out of ideas?" / "Code where there is one right answer. Thinking only where there is something to think about." · "Saved less than 10%?" / "Run it again. The same assistant cost $338 one day and $390 three days later." · "Still stuck?" / "Open hints.md."
-- **Linked content**: `exercises/exercise3/hints.md`; `exercises/TRAINER.md`
-
+- **Linked content**: `exercises/exercise3/hints.md`
 ## 73. Debrief `[added]`
 
 - **Section**: Lab
@@ -747,7 +744,7 @@
 - **Title**: Debrief: your bill
 - **Narrative**: Twenty minutes. Where did your bill end up, and does it still count? Which three changes did you keep? [click] One way to end up is about $93 a month, three quarters down, with 133 of 135 right. [click] Now the more useful question: which change did not pay? What did you expect, what did you measure, and why do you think it went that way? Mine: thinking off on the customer agent. It hardly thinks, so it saved about $4 a month, and two allergen answers of 15 went wrong.
 - **Visual**: Vertical bars of the monthly bill, left to right: "Start" $390 (navy), "After the desk" $274 (navy), "Yours" (dashed outline, "$ ?"). Click 1: a fourth bar "One solution" $93 (violet). Click 2: on the right, in violet: "Which change did not pay, and why?"
-- **Linked content**: `exercises/TRAINER.md`
+- **Linked content**: none
 
 ## 74. End
 
