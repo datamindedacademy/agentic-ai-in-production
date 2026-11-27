@@ -6,6 +6,16 @@ outline: 1
 ---
 
 ---
+src: ./pages/01a-who-is-talking.md
+outline: 1a
+---
+
+---
+src: ./pages/01b-about-me.md
+outline: 1b
+---
+
+---
 src: ./pages/02-it-works-on-my-laptop.md
 outline: 2
 ---
