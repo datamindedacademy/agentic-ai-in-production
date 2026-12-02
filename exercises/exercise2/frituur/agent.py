@@ -137,7 +137,7 @@ def run_agent(
             api_key=config.API_KEY,
             max_tokens=config.MAX_TOKENS,  # per model call
             timeout=120,  # seconds per try, and the client tries three times: a call that hangs ends as an error
-            extra_body={"reasoning": reasoning} if reasoning else None,
+            extra_body={**_provider_routing(), **({"reasoning": reasoning} if reasoning else {})},
         ),
         system_message=system_prompt,  # sent as is: agno adds nothing to it
         tools=tools,
@@ -178,3 +178,10 @@ async def _arun_for(agent: Agent, question: str, session_id: str | None):
         # gets closed later on another question's loop, and prints "Event loop is closed".
         if agent.model.async_client is not None:
             await agent.model.async_client.close()
+
+
+def _provider_routing() -> dict:
+    """Extra request fields that pin the OpenRouter provider (see config.PROVIDER)."""
+    if not config.PROVIDER or "openrouter.ai" not in config.BASE_URL:
+        return {}
+    return {"provider": {"order": [config.PROVIDER], "allow_fallbacks": False}}
