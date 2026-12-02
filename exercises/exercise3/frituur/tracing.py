@@ -115,7 +115,7 @@ def agent_span(
         return
     from openinference.instrumentation import using_attributes
 
-    metadata = {"model": config.MODEL, "provider": config.PROVIDER, **(metadata or {})}
+    metadata = {"model": config.MODEL, **(metadata or {})}
     with using_attributes(session_id=session_id or "", metadata=metadata):
         with _tracer.start_as_current_span(
             name,

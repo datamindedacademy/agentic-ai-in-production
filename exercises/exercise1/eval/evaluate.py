@@ -92,7 +92,6 @@ def run_eval(
     run = {
         "label": label,
         "model": config.MODEL,
-        "provider": config.PROVIDER,
         "repeats": repeats,
         "started_at": started.isoformat(timespec="seconds"),
         "run_seconds": round((datetime.now() - started).total_seconds(), 1),
