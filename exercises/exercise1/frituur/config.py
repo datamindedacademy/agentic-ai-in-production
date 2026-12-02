@@ -31,7 +31,7 @@ API_KEY = os.getenv("LLM_API_KEY") or os.getenv("OPENROUTER_API_KEY", "")
 MODEL = os.getenv("LLM_MODEL", "qwen/qwen3.8-flash")
 # OpenRouter only: always use this provider for the model, so every run gets the
 # same context window and behaviour. Empty means OpenRouter picks per call.
-PROVIDER = os.getenv("LLM_PROVIDER", "alibaba").strip()
+PROVIDER = os.getenv("LLM_PROVIDER", "").strip()
 # At most this many model calls per question: a guard rail against an agent that goes
 # round in circles, and its costs.
 MAX_STEPS = int(os.getenv("AGENT_MAX_STEPS", "10"))
